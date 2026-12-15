@@ -13,6 +13,7 @@ export type CourseFilter = {
   minLevel?: number; // 300 = upper division, 400 = 400-level
   maxLevel?: number;
   gs?: string; // General Studies Gold designation, e.g. "SOBE"
+  exclude?: string[]; // courses that never count here, e.g. ["MAT 343"] (DARS "NOT FROM")
 };
 
 export type Node =
@@ -20,7 +21,14 @@ export type Node =
   | { type: "allOf"; args: Node[] }
   | { type: "oneOf"; args: Node[] }
   // Pick from a named list. `gs` set: the chosen course must also carry that designation.
-  | { type: "courseList"; name: string; gs?: string; areas: { area: string | null; options: Node[] }[] }
+  | {
+      type: "courseList";
+      name: string;
+      gs?: string;
+      // Lab Science (DARS): at least this many of the credits from ONE area, the rest from another.
+      minFromOneArea?: number;
+      areas: { area: string | null; options: Node[] }[];
+    }
   | CourseFilter
   | { type: "text"; text: string }; // a rule the parser does not understand -> "ask your advisor"
 
@@ -43,7 +51,13 @@ export type Checksheet = {
   upperDivisionCredits: number | null;
   requirements: Requirement[];
   infoRows: { group: string | null; text: string }[]; // notices, GPA checks, notes
+  // Caps across requirements, e.g. "at most 6 credits of CSE 484/492/493/499, FSE 301/404" (from DARS).
+  limits?: Limit[];
+  // Set when a person checked this set against DARS by hand.
+  review?: { source: string; date: string; changes: string[] };
 };
+
+export type Limit = { courses: string[]; maxCredits?: number; maxCourses?: number; note: string };
 
 const courseSchema = z.object({ subject: z.string().min(2), catalogNbr: z.string().min(1), title: z.string() });
 
@@ -54,6 +68,7 @@ const filterSchema = z.object({
   minLevel: z.number().int().optional(),
   maxLevel: z.number().int().optional(),
   gs: z.string().optional(),
+  exclude: z.array(z.string()).optional(),
 });
 
 export const nodeSchema: z.ZodType<Node> = z.lazy(() =>
@@ -65,6 +80,7 @@ export const nodeSchema: z.ZodType<Node> = z.lazy(() =>
       type: z.literal("courseList"),
       name: z.string(),
       gs: z.string().optional(),
+      minFromOneArea: z.number().positive().optional(),
       areas: z.array(z.object({ area: z.string().nullable(), options: z.array(nodeSchema) })),
     }),
     filterSchema,
@@ -91,6 +107,17 @@ export const checksheetSchema = z.object({
   upperDivisionCredits: z.number().nullable(),
   requirements: z.array(requirementSchema),
   infoRows: z.array(z.object({ group: z.string().nullable(), text: z.string() })),
+  limits: z
+    .array(
+      z.object({
+        courses: z.array(z.string()).min(1),
+        maxCredits: z.number().positive().optional(),
+        maxCourses: z.number().int().positive().optional(),
+        note: z.string(),
+      }),
+    )
+    .optional(),
+  review: z.object({ source: z.string(), date: z.string(), changes: z.array(z.string()) }).optional(),
 });
 
 // True if any part of the tree is free text.
@@ -127,6 +154,7 @@ export function show(n: Node | null): string {
         n.minLevel ? `${n.minLevel}+` : "",
         n.maxLevel ? `<=${n.maxLevel}` : "",
         n.gs ? `[${n.gs}]` : "",
+        n.exclude?.length ? `not ${n.exclude.join(",")}` : "",
       ].filter(Boolean);
       return `filter:${parts.join(" ")}`;
     }

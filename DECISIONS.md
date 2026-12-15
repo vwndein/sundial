@@ -91,6 +91,14 @@ SOBE, not a PSY course plus a SOBE course. The parser attaches the designation t
 (`courseFilter.gs`, `courseList.gs`). General Studies Gold itself (9 areas, 35 credits, catalog.asu.edu/ug_gsr)
 is a separate requirement set for catalog years 2024+, and a course may count toward both.
 
+## 014. DARS wins over the checksheet; differences are written down in the file
+
+CS 2025 was compared with a real DARS audit (Dec 14, 2026). Where they differ, the verified file follows
+DARS and lists each change in its `review.changes`. DARS also had rules the checksheet page does not show:
+caps on some electives (`limits`), a NOT FROM list for technical electives (`courseFilter.exclude`) and
+"8 credits from one lab area + 3 from another" (`courseList.minFromOneArea`). University-wide checks
+(120 total, 45 upper division, 30 at ASU, 64 max from two-year schools, 2.0 GPA) are in `university.ts`.
+
 ## Data traps found so far
 
 | Trap | Example | Handling |
@@ -115,3 +123,6 @@ is a separate requirement set for catalog years 2024+, and a course may count to
 | Same time, different session | Session A (1/11–3/2) and B (3/15–4/30) | Only matters for section scheduling, which Sundial leaves to Schedule Planner |
 | Seat counts disagree, HTML in fields | `CLAS.ENRLTOT` 65 vs `seatInfo` 66; `STARTTIME: "12:00 PM<br/>&nbsp;"` | Sundial does not use seats or times |
 | Prerequisites are free text with OR branches | CSE 240: "ACO 102 … OR CSE 205 … OR …; Credit is allowed for only …" | Step 4: LLM parses into AND/OR trees, flags `ambiguous` |
+| Checksheet is not the whole truth | CS 2025: DARS also accepts MAT 275 for Calc III, any CSE 4xx / MAT 3xx-4xx as technical electives, GLG 101 without lab | Verified file per (major, year), changes listed in `review.changes` |
+| Rules only DARS shows | "FSE 301 or CSE 484, not both"; at most 6 hours of CSE 484/492/493/499 | `limits` in the verified file |
+| A D passes the course but not the requirement | CSE 240 with a D: counted as a free elective, slot still unmet (C minimum) | The matcher checks `minGrade` per requirement, not just "passed" |

@@ -1,0 +1,2241 @@
+{
+  "plan": "ESCSEBS",
+  "catalogYear": 2025,
+  "college": "CES",
+  "title": "Computer Science, BS",
+  "totalCredits": 120,
+  "upperDivisionCredits": 45,
+  "requirements": [
+    {
+      "group": "Computer Science Lower Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "110",
+          "title": "Principles of Programming"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 110 Principles of Programming (QTRS)",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Lower Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "EEE",
+          "catalogNbr": "120",
+          "title": "Digital Design Fundamentals"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "EEE 120 Digital Design Fundamentals",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Lower Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "205",
+          "title": "Object-Oriented Programming and Data Structures"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 205 Object-Oriented Programming and Data Structures (QTRS)",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Lower Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "230",
+          "title": "Computer Organization and Assembly Language Programming"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 230 Computer Organization and Assembly Language Programming",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Lower Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "240",
+          "title": "Introduction to Programming Languages"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 240 Introduction to Programming Languages",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Lower Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "FSE",
+          "catalogNbr": "100",
+          "title": "Introduction to Engineering"
+        }
+      },
+      "minGrade": "C",
+      "credits": 2,
+      "notes": [],
+      "rawText": "FSE 100 Introduction to Engineering",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Upper Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "301",
+          "title": "Computing Ethics"
+        }
+      },
+      "minGrade": "C",
+      "credits": 1,
+      "notes": [],
+      "rawText": "CSE 301 Computing Ethics",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Upper Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "310",
+          "title": "Data Structures and Algorithms"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 310 Data Structures and Algorithms",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Upper Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "330",
+          "title": "Operating Systems"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 330 Operating Systems",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Upper Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "340",
+          "title": "Principles of Programming Languages"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 340 Principles of Programming Languages",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Upper Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "355",
+          "title": "Introduction to Theoretical Computer Science"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 355 Introduction to Theoretical Computer Science",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Upper Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "360",
+          "title": "Introduction to Software Engineering"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 360 Introduction to Software Engineering",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Upper Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "365",
+          "title": "Information Assurance"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 365 Information Assurance",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Upper Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "485",
+          "title": "Computer Science Capstone Project I"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 485 Computer Science Capstone Project I",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Upper Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "CSE",
+          "catalogNbr": "486",
+          "title": "Computer Science Capstone Project II"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 486 Computer Science Capstone Project II",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Upper Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "IEE",
+          "catalogNbr": "380",
+          "title": "Probability and Statistics for Engineering Problem Solving"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "IEE 380 Probability and Statistics for Engineering Problem Solving (QTRS)",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Upper Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "MAT",
+          "catalogNbr": "343",
+          "title": "Applied Linear Algebra"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "MAT 343 Applied Linear Algebra",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Electives",
+      "rule": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "course": {
+              "subject": "CSE",
+              "catalogNbr": "412",
+              "title": "Database Management"
+            }
+          },
+          {
+            "type": "course",
+            "course": {
+              "subject": "CSE",
+              "catalogNbr": "434",
+              "title": "Computer Networks"
+            }
+          },
+          {
+            "type": "course",
+            "course": {
+              "subject": "CSE",
+              "catalogNbr": "445",
+              "title": "Distributed Software Development"
+            }
+          }
+        ]
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "CSE 412 Database Management OR CSE 434 Computer Networks OR CSE 445 Distributed Software Development",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Electives",
+      "rule": {
+        "type": "courseFilter",
+        "label": "400-Level CSE Elective",
+        "subjects": [
+          "CSE"
+        ],
+        "minLevel": 400,
+        "maxLevel": 499
+      },
+      "minGrade": "C",
+      "credits": 12,
+      "notes": [],
+      "rawText": "400-Level CSE Elective",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science Electives",
+      "rule": {
+        "type": "courseList",
+        "name": "Technical Electives",
+        "areas": [
+          {
+            "area": null,
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "AEE",
+                  "catalogNbr": "415",
+                  "title": "Vibration Analysis"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "AEE",
+                  "catalogNbr": "426",
+                  "title": "Design of Aerospace Structures"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "AEE",
+                  "catalogNbr": "462",
+                  "title": "Space Vehicle Dynamics and Control"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "AEE",
+                  "catalogNbr": "463",
+                  "title": "Aircraft Propulsion"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "AEE",
+                  "catalogNbr": "465",
+                  "title": "Rocket Propulsion"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "AEE",
+                  "catalogNbr": "468",
+                  "title": "Aircraft Systems Design"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "AEE",
+                  "catalogNbr": "471",
+                  "title": "Computational Fluid Dynamics"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "AME",
+                  "catalogNbr": "430",
+                  "title": "Mac Development for Media Arts"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "AME",
+                  "catalogNbr": "435",
+                  "title": "Mobile Development"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BCH",
+                  "catalogNbr": "361",
+                  "title": "Advanced Principles of Biochemistry"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BCH",
+                  "catalogNbr": "461",
+                  "title": "General Biochemistry"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BCH",
+                  "catalogNbr": "462",
+                  "title": "General Biochemistry"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BIO",
+                  "catalogNbr": "340",
+                  "title": "General Genetics"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BIO",
+                  "catalogNbr": "343",
+                  "title": "Genetic Engineering and Society"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BIO",
+                  "catalogNbr": "345",
+                  "title": "Evolution"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BME",
+                  "catalogNbr": "350",
+                  "title": "Signals and Systems for Bioengineers"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BME",
+                  "catalogNbr": "416",
+                  "title": "Advanced Biomechanics"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BME",
+                  "catalogNbr": "494",
+                  "title": "Topic: Applied Computational Behavioral Science"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "412",
+                  "title": "Pavement Analysis and Design"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "432",
+                  "title": "Developing Software for Engineering Applications"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "440",
+                  "title": "Hydrology"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "441",
+                  "title": "Water Resources Engineering"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "452",
+                  "title": "Foundations"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "462",
+                  "title": "Unit Operations in Environmental Engineering"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "466",
+                  "title": "Urban Water System Design"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "467",
+                  "title": "Environmental Microbiology"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "474",
+                  "title": "Transportation Systems Planning"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "475",
+                  "title": "Highway Geometric Design"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "481",
+                  "title": "Civil Engineering Project Management"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "486",
+                  "title": "Integrated Civil Engineering Design"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHE",
+                  "catalogNbr": "342",
+                  "title": "Introduction to Applied Chemical Thermodynamics"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHE",
+                  "catalogNbr": "432",
+                  "title": "Principles of Chemical Engineering Design"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHE",
+                  "catalogNbr": "442",
+                  "title": "Introduction to Chemical Reactor Design"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHE",
+                  "catalogNbr": "461",
+                  "title": "Process Dynamic Control"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHE",
+                  "catalogNbr": "462",
+                  "title": "Process Design"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHE",
+                  "catalogNbr": "469",
+                  "title": "Air Quality Engineering"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHE",
+                  "catalogNbr": "475",
+                  "title": "Biochemical Engineering"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CIS",
+                  "catalogNbr": "415",
+                  "title": "Big Data and AI in Business"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CPI",
+                  "catalogNbr": "311",
+                  "title": "Game Engine Development"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CPI",
+                  "catalogNbr": "350",
+                  "title": "Evaluation of Informatics Systems"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CPI",
+                  "catalogNbr": "360",
+                  "title": "Decision Making and Problem Solving"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CPI",
+                  "catalogNbr": "411",
+                  "title": "Graphics for Games"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CPI",
+                  "catalogNbr": "460",
+                  "title": "Intelligent Interactive Instructional Systems"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CPI",
+                  "catalogNbr": "462",
+                  "title": "Design for Learning in Virtual Worlds"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CSE",
+                  "catalogNbr": "320",
+                  "title": "Design and Synthesis of Digital Hardware"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CSE",
+                  "catalogNbr": "325",
+                  "title": "Embedded Microprocessor Systems"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CSE",
+                  "catalogNbr": "335",
+                  "title": "Principles of Mobile Application Development"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "DAT",
+                  "catalogNbr": "300",
+                  "title": "Mathematical Tools for Data Science"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "DAT",
+                  "catalogNbr": "301",
+                  "title": "Exploring Data in R and Python"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "DAT",
+                  "catalogNbr": "401",
+                  "title": "Statistical Modeling and Inference for Data Science"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "DAT",
+                  "catalogNbr": "402",
+                  "title": "Machine Learning for Data Science"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "304",
+                  "title": "Signals and Systems II"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "333",
+                  "title": "Hardware Design Languages and Programmable Logic"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "335",
+                  "title": "Analog and Digital Circuits"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "350",
+                  "title": "Random Signal Analysis"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "360",
+                  "title": "Energy Systems and Power Electronics"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "404",
+                  "title": "Real-Time DSP Systems"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "407",
+                  "title": "Digital Signal Processing"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "425",
+                  "title": "Digital Systems and Circuits"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "433",
+                  "title": "Analog Integrated Circuits"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "434",
+                  "title": "Quantum Mechanics for Engineers"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "435",
+                  "title": "Fundamentals of CMOS and MEMS"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "436",
+                  "title": "Fundamentals of Solid-State Devices"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "437",
+                  "title": "Optoelectronics"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "443",
+                  "title": "Antennas for Wireless Communications"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "445",
+                  "title": "Microwaves"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "448",
+                  "title": "Fiber Optics"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "455",
+                  "title": "Communication Systems"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "459",
+                  "title": "Communication Networks"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "460",
+                  "title": "Nuclear Power Engineering"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "463",
+                  "title": "Electrical Power Plants"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "470",
+                  "title": "Electric Power Devices"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "471",
+                  "title": "Power System Analysis"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "473",
+                  "title": "Electrical Machinery"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "480",
+                  "title": "Feedback Systems"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "481",
+                  "title": "Computer-Controlled Systems"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "FSE",
+                  "catalogNbr": "301",
+                  "title": "Entrepreneurship and Value Creation"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "FSE",
+                  "catalogNbr": "394",
+                  "title": "Topic: Engineering for Humanity"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "FSE",
+                  "catalogNbr": "404",
+                  "title": "EPICS Gold: EPICS in Action"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "376",
+                  "title": "Operations Research Deterministic Techniques/Applications"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "381",
+                  "title": "Lean Six Sigma Methodology"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "385",
+                  "title": "Engineering Statistics: Probability"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "412",
+                  "title": "Introduction to Financial Engineering"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "426",
+                  "title": "Operations Research in Healthcare"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "431",
+                  "title": "Engineering Administration"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "456",
+                  "title": "Introduction to Systems Engineering"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "458",
+                  "title": "Project Management"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "461",
+                  "title": "Production Control"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "470",
+                  "title": "Stochastic Operations Research"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "474",
+                  "title": "Quality Control"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "IEE",
+                  "catalogNbr": "475",
+                  "title": "Simulating Stochastic Systems"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "MAE",
+                  "catalogNbr": "341",
+                  "title": "Mechanism Analysis and Design"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "MAE",
+                  "catalogNbr": "404",
+                  "title": "Finite Elements in Engineering"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "MAE",
+                  "catalogNbr": "417",
+                  "title": "System Dynamics and Control II"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "MAE",
+                  "catalogNbr": "436",
+                  "title": "Combustion"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "MAE",
+                  "catalogNbr": "455",
+                  "title": "Polymers and Composites"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "MEE",
+                  "catalogNbr": "351",
+                  "title": "Manufacturing Processes"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "MEE",
+                  "catalogNbr": "434",
+                  "title": "Internal Combustion Engines"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "MEE",
+                  "catalogNbr": "446",
+                  "title": "Energy Systems Design II"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "MSE",
+                  "catalogNbr": "335",
+                  "title": "Materials Kinetics"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "MSE",
+                  "catalogNbr": "415",
+                  "title": "Mathematical and Computer Methods in Materials"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "PHY",
+                  "catalogNbr": "302",
+                  "title": "Mathematical Methods in Physics II"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "PHY",
+                  "catalogNbr": "361",
+                  "title": "Introductory Modern Physics"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "PHY",
+                  "catalogNbr": "462",
+                  "title": "Particle and Nuclear Physics"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "SER",
+                  "catalogNbr": "421",
+                  "title": "Web-Based Applications"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "SER",
+                  "catalogNbr": "422",
+                  "title": "Web Application Programming"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "SER",
+                  "catalogNbr": "423",
+                  "title": "Mobile Systems"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "STP",
+                  "catalogNbr": "421",
+                  "title": "Probability"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "STP",
+                  "catalogNbr": "425",
+                  "title": "Stochastic Processes"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "STP",
+                  "catalogNbr": "427",
+                  "title": "Mathematical Statistics"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "STP",
+                  "catalogNbr": "429",
+                  "title": "Applied Regression"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "AME",
+                  "catalogNbr": "494",
+                  "title": "Media Synthesis (this topic only)"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BME",
+                  "catalogNbr": "413",
+                  "title": ""
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CEE",
+                  "catalogNbr": "483",
+                  "title": ""
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "334",
+                  "title": ""
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "EEE",
+                  "catalogNbr": "439",
+                  "title": ""
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "SER",
+                  "catalogNbr": "416",
+                  "title": ""
+                }
+              },
+              {
+                "type": "courseFilter",
+                "label": "CSE 400-level",
+                "subjects": [
+                  "CSE"
+                ],
+                "minLevel": 400,
+                "maxLevel": 499,
+                "exclude": [
+                  "CSE 430",
+                  "CSE 461",
+                  "CSE 462",
+                  "CSE 485",
+                  "CSE 486",
+                  "MAT 300",
+                  "MAT 340",
+                  "MAT 342",
+                  "MAT 343",
+                  "MAT 485"
+                ]
+              },
+              {
+                "type": "courseFilter",
+                "label": "MAT 300- or 400-level",
+                "subjects": [
+                  "MAT"
+                ],
+                "minLevel": 300,
+                "maxLevel": 499,
+                "exclude": [
+                  "CSE 430",
+                  "CSE 461",
+                  "CSE 462",
+                  "CSE 485",
+                  "CSE 486",
+                  "MAT 300",
+                  "MAT 340",
+                  "MAT 342",
+                  "MAT 343",
+                  "MAT 485"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "minGrade": "C",
+      "credits": 6,
+      "notes": [
+        "DARS: NOT FROM CSE 430, CSE 461, CSE 462, CSE 485, CSE 486, MAT 300, MAT 340, MAT 342, MAT 343, MAT 485. BME 494 counts only for the topic APPL COMP BEHAV."
+      ],
+      "rawText": "Technical Electives AEE 415 Vibration Analysis AEE 426 Design of Aerospace Structures AEE 462 Space Vehicle Dynamics and Control AEE 463 Aircraft Propulsion AEE 465 Rocket Propulsion AEE 468 Aircraft Systems Design AEE 471 Computational Fluid Dynamics AME 430 Mac Development for Media Arts AME 435 Mobile Development BCH 361 Advanced Principles of Biochemistry BCH 461 General Biochemistry BCH 462 General Biochemistry BIO 340 General Genetics BIO 343 Genetic Engineering and Society BIO 345 Evolution BME 350 Signals and Systems for Bioengineers BME 416 Advanced Biomechanics BME 494 Topic: Applied Computational Behavioral Science CEE 412 Pavement Analysis and Design CEE 432 Developing Software for Engineering Applications CEE 440 Hydrology CEE 441 Water Resources Engineering CEE 452 Foundations CEE 462 Unit Operations in Environmental Engineering CEE 466 Urban Water System Design CEE 467 Environmental Microbiology CEE 474 Transportation Systems Planning CEE 475 Highway Geometric Design CEE 481 Civil Engineering Project Management CEE 486 Integrated Civil Engineering Design CHE 342 Introduction to Applied Chemical Thermodynamics CHE 432 Principles of Chemical Engineering Design CHE 442 Introduction to Chemical Reactor Design CHE 461 Process Dynamic Control (QTRS) CHE 462 Process Design CHE 469 Air Quality Engineering CHE 475 Biochemical Engineering CIS 415 Big Data and AI in Business CPI 311 Game Engine Development CPI 350 Evaluation of Informatics Systems CPI 360 Decision Making and Problem Solving CPI 411 Graphics for Games CPI 460 Intelligent Interactive Instructional Systems CPI 462 Design for Learning in Virtual Worlds CSE 320 Design and Synthesis of Digital Hardware CSE 325 Embedded Microprocessor Systems CSE 335 Principles of Mobile Application Development DAT 300 Mathematical Tools for Data Science DAT 301 Exploring Data in R and Python DAT 401 Statistical Modeling and Inference for Data Science DAT 402 Machine Learning for Data Science EEE 304 Signals and Systems II EEE 333 Hardware Design Languages and Programmable Logic EEE 335 Analog and Digital Circuits EEE 350 Random Signal Analysis EEE 360 Energy Systems and Power Electronics EEE 404 Real-Time DSP Systems EEE 407 Digital Signal Processing EEE 425 Digital Systems and Circuits EEE 433 Analog Integrated Circuits EEE 434 Quantum Mechanics for Engineers EEE 435 Fundamentals of CMOS and MEMS EEE 436 Fundamentals of Solid-State Devices EEE 437 Optoelectronics EEE 443 Antennas for Wireless Communications EEE 445 Microwaves EEE 448 Fiber Optics EEE 455 Communication Systems EEE 459 Communication Networks EEE 460 Nuclear Power Engineering EEE 463 Electrical Power Plants EEE 470 Electric Power Devices EEE 471 Power System Analysis EEE 473 Electrical Machinery EEE 480 Feedback Systems EEE 481 Computer-Controlled Systems FSE 301 Entrepreneurship and Value Creation FSE 394 Topic: Engineering for Humanity FSE 404 EPICS Gold: EPICS in Action IEE 376 Operations Research Deterministic Techniques/Applications IEE 381 Lean Six Sigma Methodology IEE 385 Engineering Statistics: Probability IEE 412 Introduction to Financial Engineering IEE 426 Operations Research in Healthcare IEE 431 Engineering Administration IEE 456 Introduction to Systems Engineering IEE 458 Project Management IEE 461 Production Control IEE 470 Stochastic Operations Research IEE 474 Quality Control IEE 475 Simulating Stochastic Systems (QTRS) MAE 341 Mechanism Analysis and Design MAE 404 Finite Elements in Engineering MAE 417 System Dynamics and Control II MAE 436 Combustion MAE 455 Polymers and Composites MEE 351 Manufacturing Processes MEE 434 Internal Combustion Engines MEE 446 Energy Systems Design II MSE 335 Materials Kinetics MSE 415 Mathematical and Computer Methods in Materials PHY 302 Mathematical Methods in Physics II PHY 361 Introductory Modern Physics PHY 462 Particle and Nuclear Physics SER 421 Web-Based Applications SER 422 Web Application Programming SER 423 Mobile Systems STP 421 Probability STP 425 Stochastic Processes STP 427 Mathematical Statistics STP 429 Applied Regression (QTRS) 400-Level CSE Elective",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science - Mathematics Lower Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "MAT",
+          "catalogNbr": "243",
+          "title": "Discrete Mathematical Structures"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "MAT 243 Discrete Mathematical Structures",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science - Mathematics Lower Division",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "MAT",
+          "catalogNbr": "265",
+          "title": "Calculus for Engineers I"
+        }
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "MAT 265 Calculus for Engineers I (MATH)",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science - Mathematics Lower Division",
+      "rule": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "course": {
+              "subject": "MAT",
+              "catalogNbr": "266",
+              "title": "Calculus for Engineers II"
+            }
+          },
+          {
+            "type": "course",
+            "course": {
+              "subject": "MAT",
+              "catalogNbr": "271",
+              "title": "Calculus with Analytic Geometry II"
+            }
+          }
+        ]
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [
+        "DARS lists MAT 266 only for this slot; check with an advisor before using MAT 271."
+      ],
+      "rawText": "MAT 266 Calculus for Engineers II (MATH) OR MAT 271 Calculus with Analytic Geometry II (MATH)",
+      "needsReview": false
+    },
+    {
+      "group": "Computer Science - Mathematics Lower Division",
+      "rule": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "course": {
+              "subject": "MAT",
+              "catalogNbr": "267",
+              "title": "Calculus for Engineers III"
+            }
+          },
+          {
+            "type": "course",
+            "course": {
+              "subject": "CSE",
+              "catalogNbr": "259",
+              "title": "Logic in Computer Science"
+            }
+          },
+          {
+            "type": "course",
+            "course": {
+              "subject": "MAT",
+              "catalogNbr": "275",
+              "title": "Modern Differential Equations"
+            }
+          }
+        ]
+      },
+      "minGrade": "C",
+      "credits": 3,
+      "notes": [],
+      "rawText": "MAT 267 Calculus for Engineers III (MATH) OR CSE 259 Logic in Computer Science",
+      "needsReview": false
+    },
+    {
+      "group": "Lab Science (SCIT)",
+      "rule": {
+        "type": "courseList",
+        "name": "Lab Science",
+        "gs": "SCIT",
+        "minFromOneArea": 8,
+        "areas": [
+          {
+            "area": "Applied Biological Science",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "ABS",
+                  "catalogNbr": "130",
+                  "title": "Introduction to Environmental Science"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Astronomy",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "AST",
+                  "catalogNbr": "112",
+                  "title": "Introduction to Stars, Galaxies, and Cosmology"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Biology",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BIO",
+                  "catalogNbr": "100",
+                  "title": "The Living World"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BIO",
+                  "catalogNbr": "130",
+                  "title": "Introduction to Environmental Science"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BIO",
+                  "catalogNbr": "160",
+                  "title": "Introduction to Anatomy and Physiology"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BIO",
+                  "catalogNbr": "151",
+                  "title": "Biological Thinking"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BIO",
+                  "catalogNbr": "181",
+                  "title": "General Biology I"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BIO",
+                  "catalogNbr": "182",
+                  "title": "General Biology II"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BIO",
+                  "catalogNbr": "201",
+                  "title": "Human Anatomy and Physiology I"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "BIO",
+                  "catalogNbr": "202",
+                  "title": "Human Anatomy and Physiology II"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Chemistry",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHM",
+                  "catalogNbr": "101",
+                  "title": "Introductory Chemistry"
+                }
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "CHM",
+                      "catalogNbr": "107",
+                      "title": "Chemistry and Society"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "CHM",
+                      "catalogNbr": "108",
+                      "title": "Chemistry and Society Laboratory"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHM",
+                  "catalogNbr": "113",
+                  "title": "General Chemistry I"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHM",
+                  "catalogNbr": "114",
+                  "title": "General Chemistry for Engineers"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHM",
+                  "catalogNbr": "116",
+                  "title": "General Chemistry II"
+                }
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "CHM",
+                      "catalogNbr": "111",
+                      "title": "General Chemistry Laboratory for Majors I"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "CHM",
+                      "catalogNbr": "117",
+                      "title": "General Chemistry for Majors I"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "CHM",
+                      "catalogNbr": "112",
+                      "title": "General Chemistry Laboratory for Majors II"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "CHM",
+                      "catalogNbr": "118",
+                      "title": "General Chemistry for Majors II"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHM",
+                  "catalogNbr": "231",
+                  "title": "Elementary Organic Chemistry"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "CHM",
+                  "catalogNbr": "235",
+                  "title": "Elementary Organic Chemistry Laboratory"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Environmental Sciences",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "ENV",
+                  "catalogNbr": "130",
+                  "title": "Introduction to Environmental Science"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Forensics",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "FOR",
+                  "catalogNbr": "105",
+                  "title": "Physical Evidence and the Crime Scene"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "FOR",
+                  "catalogNbr": "106",
+                  "title": "Biology Behind the Crime Scene"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Geological Sciences",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "GLG",
+                  "catalogNbr": "108",
+                  "title": "Water Planet"
+                }
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "GLG",
+                      "catalogNbr": "101",
+                      "title": "Introduction to Geology I (Physical)"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "GLG",
+                      "catalogNbr": "103",
+                      "title": "Introduction to Geology I: Laboratory"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "GLG",
+                      "catalogNbr": "102",
+                      "title": "Introduction to Geology II (Historical)"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "GLG",
+                      "catalogNbr": "104",
+                      "title": "Introduction to Geology II: Laboratory"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "GLG",
+                      "catalogNbr": "110",
+                      "title": "Dangerous World"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "GLG",
+                      "catalogNbr": "111",
+                      "title": "Dangerous World Laboratory"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "GLG",
+                  "catalogNbr": "101",
+                  "title": "Introduction to Geology I (Physical)"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Physical Geography",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "GPH",
+                  "catalogNbr": "211",
+                  "title": "Landform Processes"
+                }
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "GPH",
+                      "catalogNbr": "111",
+                      "title": "Introduction to Physical Geography"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "GPH",
+                      "catalogNbr": "112",
+                      "title": "Introduction to Physical Geography Lab"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "GPH",
+                      "catalogNbr": "212",
+                      "title": "Introduction to Meteorology"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "GPH",
+                      "catalogNbr": "214",
+                      "title": "Introduction to Meteorology Laboratory"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "area": "Material Science",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "MSE",
+                  "catalogNbr": "208",
+                  "title": "Patterns in Nature"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Physical Science",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "PHS",
+                  "catalogNbr": "110",
+                  "title": "Fundamentals of Physical Science"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "PHS",
+                  "catalogNbr": "115",
+                  "title": "The Science of Musical Instruments"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "PHS",
+                  "catalogNbr": "208",
+                  "title": "Patterns in Nature"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Physics",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "PHY",
+                  "catalogNbr": "101",
+                  "title": "Introduction to Physics"
+                }
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "PHY",
+                      "catalogNbr": "111",
+                      "title": "General Physics"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "PHY",
+                      "catalogNbr": "113",
+                      "title": "General Physics Laboratory"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "PHY",
+                      "catalogNbr": "112",
+                      "title": "General Physics"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "PHY",
+                      "catalogNbr": "114",
+                      "title": "General Physics Laboratory"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "PHY",
+                      "catalogNbr": "121",
+                      "title": "University Physics I: Mechanics"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "PHY",
+                      "catalogNbr": "122",
+                      "title": "University Physics Laboratory I"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "PHY",
+                      "catalogNbr": "131",
+                      "title": "University Physics II: Electricity and Magnetism"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "PHY",
+                      "catalogNbr": "132",
+                      "title": "University Physics Laboratory II"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "PHY",
+                  "catalogNbr": "150",
+                  "title": "Physics I"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "PHY",
+                  "catalogNbr": "151",
+                  "title": "Physics II"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "PHY",
+                  "catalogNbr": "252",
+                  "title": "Physics III"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Science Education",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "SCN",
+                  "catalogNbr": "250",
+                  "title": "Physical Science by Inquiry"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Earth Space",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "SES",
+                  "catalogNbr": "106",
+                  "title": "Habitable Worlds"
+                }
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "SES",
+                      "catalogNbr": "121",
+                      "title": "Earth, Solar System and Universe"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "SES",
+                      "catalogNbr": "123",
+                      "title": "Earth, Solar System and Universe Laboratory"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "SES",
+                  "catalogNbr": "141",
+                  "title": "Energy In Everyday Life"
+                }
+              }
+            ]
+          },
+          {
+            "area": "Sustainability",
+            "options": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "SOS",
+                  "catalogNbr": "182",
+                  "title": "Water Planet"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "minGrade": null,
+      "credits": 11,
+      "notes": [
+        "Three total (SCIT) lab science courses are required. Two (SCIT) courses must be from the same subject area and one (SCIT) course must be from a different subject area.",
+        "DARS: 8 hours from one subject area and at least 3 hours from a different subject area. GLG 101 is allowed without its lab."
+      ],
+      "rawText": "Lab Science Applied Biological Science: ABS 130 Introduction to Environmental Science (SCIT) Astronomy: AST 112 Introduction to Stars, Galaxies, and Cosmology (SCIT) AST 112 Introduction to Stars, Galaxies, and Cosmology (SCIT) Biology: BIO 100 The Living World (SCIT) BIO 130 Introduction to Environmental Science (SCIT) BIO 160 Introduction to Anatomy and Physiology (SCIT) BIO 151 Biological Thinking BIO 181 General Biology I (SCIT) BIO 182 General Biology II (SCIT) BIO 201 Human Anatomy and Physiology I (SCIT) BIO 202 Human Anatomy and Physiology II (SCIT) Chemistry: CHM 101 Introductory Chemistry (SCIT) CHM 107 Chemistry and Society (SCIT) AND CHM 108 Chemistry and Society Laboratory (SCIT) CHM 113 General Chemistry I (SCIT) CHM 114 General Chemistry for Engineers (SCIT) CHM 116 General Chemistry II (SCIT) CHM 111 General Chemistry Laboratory for Majors I (SCIT) AND CHM 117 General Chemistry for Majors I (SCIT) CHM 112 General Chemistry Laboratory for Majors II (SCIT) AND CHM 118 General Chemistry for Majors II (SCIT) CHM 231 Elementary Organic Chemistry (SCIT) CHM 235 Elementary Organic Chemistry Laboratory (SCIT) Environmental Sciences: ENV 130 Introduction to Environmental Science (SCIT) Forensics: FOR 105 Physical Evidence and the Crime Scene (SCIT) FOR 106 Biology Behind the Crime Scene (SCIT) Geological Sciences: GLG 108 Water Planet (SCIT) GLG 101 Introduction to Geology I (Physical) (SCIT) AND GLG 103 Introduction to Geology I: Laboratory (SCIT) GLG 102 Introduction to Geology II (Historical) (SCIT) AND GLG 104 Introduction to Geology II: Laboratory (SCIT) GLG 110 Dangerous World (SCIT) AND GLG 111 Dangerous World Laboratory (SCIT) Physical Geography: GPH 211 Landform Processes (SCIT) GPH 111 Introduction to Physical Geography (SCIT) AND GPH 112 Introduction to Physical Geography Lab (SCIT) GPH 212 Introduction to Meteorology (SCIT) AND GPH 214 Introduction to Meteorology Laboratory (SCIT) Material Science: MSE 208 Patterns in Nature (SCIT) Physical Science: PHS 110 Fundamentals of Physical Science (SCIT) PHS 115 The Science of Musical Instruments PHS 208 Patterns in Nature (SCIT) Physics: PHY 101 Introduction to Physics (SCIT) PHY 111 General Physics (SCIT) AND PHY 113 General Physics Laboratory (SCIT) PHY 112 General Physics (SCIT) AND PHY 114 General Physics Laboratory (SCIT) PHY 121 University Physics I: Mechanics (SCIT) AND PHY 122 University Physics Laboratory I (SCIT) PHY 131 University Physics II: Electricity and Magnetism (SCIT) AND PHY 132 University Physics Laboratory II (SCIT) PHY 150 Physics I (SCIT) PHY 151 Physics II (SCIT) PHY 252 Physics III (SCIT) Science Education: SCN 250 Physical Science by Inquiry Earth Space: SES 106 Habitable Worlds (SCIT) SES 121 Earth, Solar System and Universe (SCIT) AND SES 123 Earth, Solar System and Universe Laboratory (SCIT) SES 141 Energy In Everyday Life (SCIT) Sustainability: SOS 182 Water Planet (SCIT) AND Scientific Thinking in Natural Sciences (SCIT) Three total (SCIT) lab science courses are required. Two (SCIT) courses must be from the same subject area and one (SCIT) course must be from a different subject area.",
+      "needsReview": false
+    },
+    {
+      "group": "ASU 101 or College-Specific First-Year Seminar",
+      "rule": {
+        "type": "course",
+        "course": {
+          "subject": "ASU",
+          "catalogNbr": "101-CAI",
+          "title": "The ASU Experience"
+        }
+      },
+      "minGrade": null,
+      "credits": 1,
+      "notes": [],
+      "rawText": "ASU 101-CAI The ASU Experience",
+      "needsReview": false
+    },
+    {
+      "group": "First-Year Composition",
+      "rule": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "ENG",
+                  "catalogNbr": "101",
+                  "title": "First-Year Composition"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "ENG",
+                  "catalogNbr": "102",
+                  "title": "First-Year Composition"
+                }
+              }
+            ]
+          },
+          {
+            "type": "course",
+            "course": {
+              "subject": "ENG",
+              "catalogNbr": "105",
+              "title": "Advanced First-Year Composition"
+            }
+          },
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "course",
+                "course": {
+                  "subject": "ENG",
+                  "catalogNbr": "107",
+                  "title": "First-Year Composition"
+                }
+              },
+              {
+                "type": "course",
+                "course": {
+                  "subject": "ENG",
+                  "catalogNbr": "108",
+                  "title": "First-Year Composition"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "minGrade": "C",
+      "credits": 6,
+      "notes": [],
+      "rawText": "ENG 101 First-Year Composition AND ENG 102 First-Year Composition OR ENG 105 Advanced First-Year Composition OR ENG 107 First-Year Composition AND ENG 108 First-Year Composition",
+      "needsReview": false
+    }
+  ],
+  "infoRows": [
+    {
+      "group": null,
+      "text": "Some ASU Online courses are only offered in specific sessions. Please see advising for course planning."
+    },
+    {
+      "group": null,
+      "text": "Please see our degree requirements website for links to our flowcharts and our most up to date course lists. Tempe Campus: https://scai.engineering.asu.edu/computer-science-bs/degree-requirements/ Online Campus: https://scai.engineering.asu.edu/cs-online-degree-requirements/"
+    },
+    {
+      "group": "Computer Science Major GPA",
+      "text": "Check: Minimum 2.00 Major GPA"
+    },
+    {
+      "group": "Computer Science Major GPA",
+      "text": "Not all courses are available through ASU Online campus."
+    },
+    {
+      "group": "ASU 101 or College-Specific First-Year Seminar",
+      "text": "ASU 101 or college-specific equivalent First-Year Seminar required of all first-year students."
+    },
+    {
+      "group": "Notes",
+      "text": "All baccalaureate degree students must fulfill university graduation requirements, including a minimum of 120 credit hours, with at least 45 credit hours in upper-division courses. https://catalog.asu.edu/undergraduatereq"
+    },
+    {
+      "group": "Notes",
+      "text": "All undergraduate students must complete General Studies requirements. https://catalog.asu.edu/ug_gsr"
+    },
+    {
+      "group": "Notes",
+      "text": "Mathematics Placement Assessment score determines placement in first mathematics course."
+    },
+    {
+      "group": "Notes",
+      "text": "Students should work with their academic advisor, and consider course prerequisites, in order to complete all degree requirements in four years."
+    },
+    {
+      "group": null,
+      "text": "Checksheet header says 46 upper-division credits; DARS checks 45 (university minimum)."
+    }
+  ],
+  "limits": [
+    {
+      "courses": [
+        "FSE 301",
+        "CSE 484",
+        "FSE 404"
+      ],
+      "maxCredits": 3,
+      "note": "Up to 3 total hours of FSE 301 or CSE 484, and FSE 404."
+    },
+    {
+      "courses": [
+        "FSE 301",
+        "CSE 484",
+        "CSE 492",
+        "CSE 493",
+        "CSE 499",
+        "FSE 404"
+      ],
+      "maxCredits": 6,
+      "note": "FSE 301 or CSE 484, 492, 493, 499, 404: at most 6 hours toward the degree."
+    },
+    {
+      "courses": [
+        "FSE 301",
+        "CSE 484"
+      ],
+      "maxCourses": 1,
+      "note": "FSE 301 or CSE 484, not both."
+    },
+    {
+      "courses": [
+        "DAT 402",
+        "CSE 475"
+      ],
+      "maxCourses": 1,
+      "note": "DAT 402 or CSE 475, not both."
+    }
+  ],
+  "review": {
+    "source": "DARS audit, BS Computer Science, catalog 2025-26",
+    "date": "2026-12-14",
+    "changes": [
+      "Calc III slot: added MAT 275 (MAT 267 OR CSE 259 OR MAT 275).",
+      "Calc II slot: kept MAT 271 from the checksheet; DARS names MAT 266 only (note added).",
+      "Upper division: 45 (DARS) instead of 46 (checksheet header).",
+      "Lab Science: 8 credits from one area + 3 from another; GLG 101 allowed without lab.",
+      "Technical Electives: added AME 494 (Media Synthesis), BME 413, CEE 483, EEE 334, EEE 439, SER 416, any CSE 4xx and MAT 3xx/4xx; NOT FROM list.",
+      "Elective caps: FSE 301/CSE 484/FSE 404, CSE 492/493/499, DAT 402 vs CSE 475."
+    ]
+  }
+}

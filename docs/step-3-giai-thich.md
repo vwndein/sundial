@@ -100,3 +100,22 @@ Hàm nhận `store`, `snapshots`, `degrees` từ bên ngoài (dependency injecti
 - `npm run programs`: một request tới sitemap. Xem có bao nhiêu ngành.
 - `npm run requirements -- --plan BASCMBS --year 2025`: **không** truyền `--college`, để thử đọc mã college từ trang ngành. Nếu báo "No checksheet link on the major page", gửi mình log đó.
 - `npm run requirements -- --plan ESCSEBS --year 2025 --write-verified`: tạo `data/requirements/ESCSEBS-2025.json` để đối chiếu DARS.
+
+## 9. Kết quả đối chiếu DARS (CS 2025)
+
+DARS khớp checksheet ở hầu hết các dòng. Có 6 chỗ khác, nay đã ghi vào `data/requirements/ESCSEBS-2025.json` (mục `review.changes`):
+
+| Chỗ | Checksheet | DARS |
+| --- | --- | --- |
+| Calc III | MAT 267 hoặc CSE 259 | thêm **MAT 275** |
+| Calc II | MAT 266 hoặc MAT 271 | chỉ ghi MAT 266 (giữ MAT 271, kèm ghi chú hỏi advisor) |
+| Upper division | 46 | **45** |
+| Lab Science 11 tín chỉ | "2 môn cùng subject + 1 môn khác" | **8 tín chỉ từ một nhóm + 3 từ nhóm khác**; GLG 101 không cần lab |
+| Technical Electives | danh sách cố định | thêm vài môn, **bất kỳ CSE 4xx và MAT 3xx/4xx**, trừ danh sách NOT FROM |
+| Giới hạn | không có | FSE 301 / CSE 484 chỉ chọn một; tối đa 6 giờ CSE 484/492/493/499; DAT 402 / CSE 475 chỉ chọn một |
+
+Schema có thêm 4 trường **không bắt buộc**: `courseFilter.exclude`, `courseList.minFromOneArea`, `limits`, `review`. File parse tự động không có các trường này, nên mọi thứ cũ vẫn chạy.
+
+DARS cũng xác nhận hai điều Step 5 phải xử lý:
+- **Một môn tính cho nhiều chỗ:** BIO 130 và BIO 160 vừa tính cho Lab Science của ngành, vừa tính cho GS SCIT; CSE 110 tính cho QTRS.
+- **Điểm D:** môn vẫn được tính tín chỉ (vào free electives), nhưng không thỏa yêu cầu có `minGrade: C`.
