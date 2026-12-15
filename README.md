@@ -11,7 +11,7 @@ stays with ASU's own Schedule Planner: Sundial complements it rather than compet
 | Step | What | Status |
 | --- | --- | --- |
 | 1 | Repo, ingestion of ASU courses (+ prerequisite text), checksheet parser | done |
-| 2 | Ingest sections for 4 terms, infer which term each course is offered | next |
+| 2 | Ingest sections for 7 terms, infer which term each course is offered | in progress |
 | 3 | Requirement trees per (program, catalog year); CS 2025 checked against DARS | |
 | 4 | LLM parses prerequisite text into AND/OR trees, with an eval set | |
 | 5 | Course-to-requirement matching, term-by-term planner, what-if | |
@@ -39,6 +39,9 @@ npm test               # unit tests, no network needed
 
 # Try ingestion on two subjects first
 npm run ingest -- --term 2271 --subjects CSE,MAT
+
+# Step 2: sections for 7 terms, then offering patterns (CSE first)
+npm run ingest:classes -- --terms 2251,2254,2257,2261,2264,2267,2271 --subjects CSE
 
 # Parse a saved checksheet page
 npm run parse:checksheet -- samples/checksheet-cs-2025.html

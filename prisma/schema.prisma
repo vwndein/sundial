@@ -38,3 +38,51 @@ model Course {
   @@id([subject, catalogNbr])
   @@index([crseId])
 }
+
+// ---------- Step 2: which courses are offered in which term ----------
+
+model Offering {
+  term          String // e.g. "2271" = Spring 2027
+  classNbr      String // section number, unique within a term
+  subject       String
+  catalogNbr    String
+  crseId        String
+  session       String // A, B or C
+  location      String // TEMPE, WEST, POLY, DTPHX, ICOURSE, ASUONLINE, ...
+  mode          String // P, HY, OL
+  status        String // CLASSSTAT; A = active
+  asuOnlineOnly Boolean // ASU Online sections are closed to campus students
+
+  @@id([term, classNbr])
+  @@index([subject, catalogNbr])
+}
+
+// One row per (term, subject) fetched completely, so past terms are fetched only once.
+model ClassIngest {
+  term       String
+  subject    String
+  sections   Int
+  pages      Int
+  finishedAt DateTime @default(now())
+
+  @@id([term, subject])
+}
+
+// When a course is usually offered, inferred from the observed terms (campus sections only).
+model OfferingPattern {
+  subject        String
+  catalogNbr     String
+  pattern        String // fall-and-spring | fall-only | spring-only | irregular | summer-only | not-offered
+  summer         Boolean
+  fallOffered    Int
+  fallObserved   Int
+  springOffered  Int
+  springObserved Int
+  summerOffered  Int
+  summerObserved Int
+  lastOffered    String?
+  confidence     String // high | low
+  updatedAt      DateTime @updatedAt
+
+  @@id([subject, catalogNbr])
+}

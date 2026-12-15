@@ -25,7 +25,7 @@ describe("normalizeClasses", () => {
     const out = normalizeClasses(payload);
     expect(out).toHaveLength(9);
     expect(new Set(out.map((o) => o.crseId))).toEqual(new Set(["104186"]));
-    expect(out.filter((o) => o.onlineOnlyForAsuOnline)).toHaveLength(3);
+    expect(out.filter((o) => o.asuOnlineOnly)).toHaveLength(3);
     expect(out.find((o) => o.classNbr === "16206")?.session).toBe("A");
     expect(nextScrollId(payload)).toMatch(/^FGluY2x1ZGV/);
   });

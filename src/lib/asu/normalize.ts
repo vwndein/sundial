@@ -68,14 +68,17 @@ export function normalizeCourses(payload: unknown): CourseRecord[] {
 // Seats and meeting times belong to ASU's Schedule Planner.
 export type OfferingRecord = {
   term: string;
+  classNbr: string;
   crseId: string;
   subject: string;
   catalogNbr: string;
-  classNbr: string;
   session: string; // A, B or C
-  campus: string; // TEMPE, WEST, POLY, ASUONLINE, ...
+  location: string; // TEMPE, WEST, POLY, DTPHX, ICOURSE, ASUONLINE, ...
   mode: string; // P (in person), HY (hybrid), OL (online)
-  onlineOnlyForAsuOnline: boolean; // ASU Online sections are closed to campus students
+  status: string; // CLASSSTAT: A = active
+  // ASU Online sections are closed to campus students. iCourse sections are online too,
+  // but open to campus students, so they still count for a campus student's plan.
+  asuOnlineOnly: boolean;
 };
 
 export function normalizeClasses(payload: unknown): OfferingRecord[] {
@@ -87,17 +90,23 @@ export function normalizeClasses(payload: unknown): OfferingRecord[] {
     return [
       {
         term: s("STRM"),
+        classNbr: s("CLASSNBR"),
         crseId: s("CRSEID"),
         subject: s("SUBJECT"),
         catalogNbr: s("CATALOGNBR"),
-        classNbr: s("CLASSNBR"),
         session: s("SESSIONCODE"),
-        campus: s("LOCATION"),
+        location: s("LOCATION"),
         mode: s("INSTRUCTIONMODE"),
-        onlineOnlyForAsuOnline: s("LOCATION") === "ASUONLINE",
+        status: s("CLASSSTAT"),
+        asuOnlineOnly: s("LOCATION") === "ASUONLINE",
       },
     ];
   });
+}
+
+export function totalCount(payload: unknown): number | null {
+  const v = (payload as { total?: { value?: unknown } })?.total?.value;
+  return typeof v === "number" ? v : null;
 }
 
 export function nextScrollId(payload: unknown): string | null {

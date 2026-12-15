@@ -14,7 +14,8 @@
     "db:migrate": "prisma migrate dev",
     "ingest": "tsx --env-file=.env scripts/ingest.ts",
     "parse:checksheet": "tsx scripts/parse-checksheet.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "ingest:classes": "tsx --env-file=.env scripts/ingest-classes.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
