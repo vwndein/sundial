@@ -10,12 +10,11 @@ import { PrismaClient } from "@prisma/client";
 import { AsuClient, DEGREES_BASE } from "../src/lib/asu/client";
 import { PrismaRequirementStore } from "../src/lib/db/prismaRequirements";
 import { PrismaSnapshotStore } from "../src/lib/db/prismaSnapshots";
-import type { OfferingPattern, Pattern } from "../src/lib/offerings/inferPattern";
 import { audit } from "../src/lib/planner/audit";
-import type { Catalog, StudentRecord } from "../src/lib/planner/model";
+import type { StudentRecord } from "../src/lib/planner/model";
+import { loadCatalog } from "../src/lib/server/catalog";
 import { buildPlan, compareGraduation, type Plan, type PlanOptions } from "../src/lib/planner/plan";
 import { termLabel } from "../src/lib/planner/terms";
-import { prereqParseSchema, reqHash } from "../src/lib/prereqs/schema";
 import { getRequirements } from "../src/lib/requirements/getRequirements";
 
 const { values } = parseArgs({
@@ -33,47 +32,6 @@ const { values } = parseArgs({
 });
 
 const db = new PrismaClient();
-
-async function loadCatalog(): Promise<Catalog> {
-  const [courses, parses, patterns] = await Promise.all([
-    db.course.findMany({ select: { subject: true, catalogNbr: true, title: true, unitsMin: true, gsGold: true, enrollReq: true } }),
-    db.prereqParse.findMany({ select: { hash: true, status: true, result: true } }),
-    db.offeringPattern.findMany(),
-  ]);
-  const parseBy = new Map<string, { hash: string; status: string; result: unknown }>(parses.map((p: { hash: string; status: string; result: unknown }) => [p.hash, p]));
-  const patternBy = new Map<string, OfferingPattern>(
-    patterns.map((p: Record<string, unknown>) => [
-      `${p.subject} ${p.catalogNbr}`,
-      {
-        pattern: p.pattern as Pattern,
-        summer: p.summer as boolean,
-        counts: {
-          fall: { offered: p.fallOffered as number, observed: p.fallObserved as number },
-          spring: { offered: p.springOffered as number, observed: p.springObserved as number },
-          summer: { offered: p.summerOffered as number, observed: p.summerObserved as number },
-        },
-        lastOffered: (p.lastOffered as string | null) ?? null,
-        confidence: p.confidence as "high" | "low",
-      } satisfies OfferingPattern,
-    ]),
-  );
-  const catalog: Catalog = new Map();
-  for (const c of courses as { subject: string; catalogNbr: string; title: string; unitsMin: number | null; gsGold: string[]; enrollReq: string | null }[]) {
-    const code = `${c.subject} ${c.catalogNbr}`;
-    const p = c.enrollReq ? parseBy.get(reqHash(c.enrollReq)) : undefined;
-    const parsed = p?.result ? prereqParseSchema.safeParse(p.result) : null;
-    catalog.set(code, {
-      code,
-      title: c.title,
-      units: c.unitsMin ?? 3,
-      gsGold: c.gsGold,
-      prereq: parsed?.success ? parsed.data : null,
-      prereqStatus: !c.enrollReq ? "ok" : p?.status === "ok" ? "ok" : p ? "review" : "missing",
-      offering: patternBy.get(code) ?? null,
-    });
-  }
-  return catalog;
-}
 
 function printPlan(p: Plan) {
   for (const t of p.terms) {
@@ -101,7 +59,7 @@ async function main() {
     },
     { plan: values.plan!, year: Number(values.year) },
   );
-  const catalog = await loadCatalog();
+  const catalog = await loadCatalog(db);
   const a = audit(student, catalog, reqs.sheet, reqs.generalStudies);
 
   if (!values.json) {

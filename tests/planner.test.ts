@@ -192,12 +192,26 @@ describe("plan", () => {
     expect(find("CSE 310").reasons.join(" ")).toMatch(/After CSE 240 \(Fall 2027\)/);
   });
 
-  it("fills open buckets, preferring a course that also covers another open GS area, and skips topics courses", () => {
-    const codes = plan.terms.flatMap((t) => t.courses.map((c) => c.code));
-    expect(codes).toContain("ANT 222"); // GCSI + SUST in one course
-    expect(codes).not.toContain("CSE 494");
-    expect(find("CSE 412").reasons[0]).toMatch(/Required: Electives/); // the 412 | 434 | 445 slot
-    expect(plan.terms.flatMap((t) => t.courses).filter((c) => c.slots.includes("major:13"))).toHaveLength(2); // 6 credits of CSE 4xx
+  it("leaves electives as 'choose a course' slots, with ideas that fit", () => {
+    const all = plan.terms.flatMap((t) => t.courses);
+    const gcsi = all.find((c) => c.choose?.filter?.gs === "GCSI")!;
+    expect(gcsi.code).toMatch(/^gs:\d+#1$/);
+    expect(gcsi.choose!.ideas[0]).toBe("ANT 222"); // also covers SUST
+    const cse4xx = all.filter((c) => c.slots.includes("major:13"));
+    expect(cse4xx).toHaveLength(2); // 6 credits = two choices
+    expect(cse4xx[0].choose!.filter).toMatchObject({ subjects: ["CSE"], minLevel: 400 });
+    expect(cse4xx.flatMap((c) => c.choose!.ideas)).not.toContain("CSE 494");
+    expect(find("CSE 412").reasons[0]).toMatch(/Required: Electives/); // the 412 | 434 | 445 slot stays a real course
+  });
+
+  it("puts the student's own pick in place of the slot", () => {
+    const picked = buildPlan(a, catalog, student, { startTerm: "2277", prefer: { "major:13": ["CSE 450", "CSE 420"] } });
+    const mine = picked.terms.flatMap((t) => t.courses).filter((c) => c.slots.includes("major:13"));
+    expect(mine.map((c) => c.code).sort()).toEqual(["CSE 420", "CSE 450"]);
+    expect(mine[0].choose?.slotId).toBe("major:13");
+    expect(picked.terms.findIndex((t) => t.courses.some((c) => c.code === "CSE 450"))).toBeGreaterThan(
+      picked.terms.findIndex((t) => t.courses.some((c) => c.code === "CSE 355")),
+    );
   });
 
   it("what-if: delaying the capstone moves graduation later", () => {
@@ -230,5 +244,90 @@ describe("prerequisite branches (found on real data, Dec 15)", () => {
   it("reports a requirement no course can fix as blocked", () => {
     const r = evalPrereq(SE, ctx);
     expect([r.ok, r.blocked]).toEqual([false, true]);
+  });
+});
+
+describe("student-marked GS designations", () => {
+  it("lets a course count for an area the catalog does not list today", () => {
+    const s: StudentRecord = { ...student, attempts: [...student.attempts, { code: "REL 100", status: "passed", grade: "A", gs: ["GCSI"] }] };
+    const a = audit(s, catalog, major, gs);
+    const gcsi = a.slots.find((x) => x.set === "gs" && x.rule?.type === "courseFilter" && x.rule.gs === "GCSI")!;
+    expect(gcsi.used).toEqual(["REL 100"]);
+    expect(gcsi.status).toBe("done");
+  });
+});
+
+describe("elective picks", () => {
+  it("prefers the major's own subject for a major elective", () => {
+    const withDat = new Map(catalog);
+    withDat.set("DAT 300", course("DAT 300")); // level 300 would win on number alone
+    const broad: Requirement[] = [...majorReqs.slice(0, 12), req("Technical Electives", { type: "courseFilter", label: "Technical Electives", minLevel: 300, maxLevel: 499 }, 3)];
+    const a = audit(student, withDat, { ...major, requirements: broad }, null);
+    const p = buildPlan(a, withDat, student, { startTerm: "2277" });
+    const pick = p.terms.flatMap((t) => t.courses).find((c) => c.kind === "pick")!;
+    expect(pick.choose!.ideas[0].startsWith("CSE")).toBe(true);
+  });
+});
+
+describe("moving courses between terms", () => {
+  const a = audit(student, catalog, major, gs);
+  it("puts a moved course in the chosen term and flags a broken prerequisite", () => {
+    const p = buildPlan(a, catalog, student, { startTerm: "2277", pin: { "CSE 355": "2277" } });
+    const fall27 = p.terms.find((t) => t.term === "2277")!;
+    const c355 = fall27.courses.find((c) => c.code === "CSE 355")!;
+    expect(c355.reasons[0]).toBe("Moved here by you.");
+    expect(c355.flags.join()).toMatch(/CSE 310 would not be done yet/);
+  });
+  it("moves a course later without breaking the rest", () => {
+    const p = buildPlan(a, catalog, student, { startTerm: "2277", pin: { "CSE 360": "2287" } });
+    expect(p.terms.find((t) => t.courses.some((c) => c.code === "CSE 360"))!.term).toBe("2287");
+    expect(p.unscheduled).toEqual([]);
+  });
+  it("takes required courses before choices within a term", () => {
+    const p = buildPlan(a, catalog, student, { startTerm: "2277" });
+    for (const t of p.terms) {
+      const kinds = t.courses.map((c) => c.kind);
+      const firstPick = kinds.indexOf("pick");
+      if (firstPick >= 0) expect(kinds.slice(firstPick).includes("required")).toBe(false);
+    }
+  });
+});
+
+describe("moved course with a corequisite in the same term", () => {
+  it("does not flag a 'pre- or corequisite' course planned alongside", () => {
+    const co: CatalogCourse = course("CSE 365", { req: all(pc("CSE 230"), { type: "course", subject: "CSE", catalogNbr: "310", minGrade: "C", timing: "concurrent" }) });
+    const cat2: Catalog = new Map(catalog).set("CSE 365", co);
+    const extra = [...majorReqs, req("Core", nc("CSE 365"), 3)];
+    const a = audit(student, cat2, { ...major, requirements: extra }, gs);
+    const base = buildPlan(a, cat2, student, { startTerm: "2277" });
+    const term310 = base.terms.find((t) => t.courses.some((c) => c.code === "CSE 310"))!.term;
+    const p = buildPlan(a, cat2, student, { startTerm: "2277", pin: { "CSE 365": term310 } });
+    const c = p.terms.flatMap((t) => t.courses).find((x) => x.code === "CSE 365")!;
+    expect(c.flags.filter((f) => f.includes("would not be done"))).toEqual([]);
+  });
+});
+
+describe("upper-division count", () => {
+  it("counts 'choose a 400-level course' slots as upper division", () => {
+    const a = audit(student, catalog, major, gs);
+    const p = buildPlan(a, catalog, student, { startTerm: "2277" });
+    const upper = p.terms.flatMap((t) => t.courses).filter((c) => c.code.startsWith("UPPER"));
+    // 45 needed; planned: 8 required 300/400 courses (24) + two CSE 4xx slots (6) = 30, so 15 more = 5 electives.
+    // Before the fix the two slots were not counted and 7 were added.
+    expect(upper).toHaveLength(5);
+  });
+});
+
+describe("slot paths", () => {
+  it("lists the matching First-Year Composition pairs first, then ENG 105, then the mixes", async () => {
+    const { pathsOf } = await import("../src/lib/planner/paths");
+    const c = (n: string) => ({ type: "course" as const, course: { subject: "ENG", catalogNbr: n, title: "" } });
+    const rule = { type: "oneOf" as const, args: [
+      { type: "allOf" as const, args: [{ type: "oneOf" as const, args: [c("101"), c("107")] }, { type: "oneOf" as const, args: [c("102"), c("108")] }] },
+      c("105"),
+    ] };
+    expect(pathsOf(rule as never)).toEqual([
+      ["ENG 101", "ENG 102"], ["ENG 107", "ENG 108"], ["ENG 101", "ENG 108"], ["ENG 107", "ENG 102"], ["ENG 105"],
+    ]);
   });
 });

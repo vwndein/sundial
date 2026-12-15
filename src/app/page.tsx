@@ -1,12 +1,17 @@
-// Placeholder until Step 6 (UI). Kept so `next build` works from Step 1 on.
+import MajorPicker from "./MajorPicker";
+
 export default function Home() {
   return (
-    <main style={{ maxWidth: 640, margin: "64px auto", padding: "0 16px", lineHeight: 1.5 }}>
-      <h1>Sundial</h1>
-      <p>Plan which courses to take, term by term, until you graduate.</p>
-      <p style={{ color: "#666" }}>
-        Unofficial tool for ASU students. Always confirm your plan with your academic advisor.
-      </p>
+    <main className="shell">
+      <section style={{ maxWidth: 720, margin: "32px 0 28px" }}>
+        <h1>Which courses, which term, until you graduate.</h1>
+        <p className="muted" style={{ fontSize: 17 }}>
+          Pick your major and catalog year, tick the courses you have done, and Sundial lays out every term until
+          graduation: prerequisites in order, each course in a term it is usually offered, with the reason it is there.
+          Then try what-ifs: a heavier term, a summer, a retake.
+        </p>
+      </section>
+      <MajorPicker />
     </main>
   );
 }

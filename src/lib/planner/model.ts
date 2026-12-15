@@ -23,6 +23,9 @@ export type Attempt = {
   status: "passed" | "inProgress" | "failed"; // failed = E/W/no credit
   grade?: string | null; // "A+", "B-", "D", "Y"; null/absent when not known yet
   term?: string; // "2267"
+  // General Studies designations the course carried when the student took it. ASU applies the designation
+  // in force at the time, which can differ from today's catalog (our Course.gsGold).
+  gs?: string[];
 };
 
 export type StudentRecord = {

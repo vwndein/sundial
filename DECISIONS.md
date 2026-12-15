@@ -160,6 +160,32 @@ prerequisites are done, that are offered that season (from the Step 2 patterns),
 first. GPA, permission and placement clauses cannot be checked and are shown as flags. What-if options
 (credit limit, summer, delay, retake) rerun the same function and compare graduation terms.
 
+## 022. Web app: one POST, state in the browser until sign-in
+
+The page sends the student's courses and what-if settings to `POST /api/plan` and gets back the audit and the
+plan as plain JSON; the server stores nothing (Step 6b adds sign-in and saving). Courses are kept in
+localStorage per (major, catalog year), wrapped in try/catch so a blocked storage only loses persistence.
+The catalog (~15,000 courses with prerequisite trees and offering patterns) is loaded once per server process
+and cached for an hour. Recomputing happens 400 ms after the last change; responses from older requests are
+dropped. Suggested picks can be swapped ("avoid"), and the next term's list links to ASU Class Search;
+section times stay in ASU Schedule Planner.
+
+## 023. Electives stay "choose a course" until the student picks
+
+Auto-picking a specific elective (DAT 300 for a CS student) looked like advice the planner cannot give.
+Open credit buckets now become placeholders ("Choose: 400-Level CSE Elective"), one per 3 credits, with a few
+ideas, a search limited to courses that count, and an ASU Class Search link. A placeholder is placed in the term
+where a typical choice could be taken (its "proxy": the best-scoring course). The student's pick replaces it.
+
+## 024. The student can move courses; credits above 19 only per approved term
+
+Feedback from the first user (Dec 15): the plan should read like a catalog and be editable. Within a term,
+required courses now come before choices, then the longest prerequisite chain, then lower levels, then the
+checksheet order. Any course or choice slot can be moved to another term ("pin"); a move is always honoured and
+broken prerequisites or an unusual season become flags, never silent changes. The everyday limit goes up to 19
+credits; above that the student sets an approved limit for one term after talking to an advisor. A
+term-by-term template from ASU's Major Map would be a better default, but the CS 2025 Major Map is not published.
+
 ## Data traps found so far
 
 | Trap | Example | Handling |

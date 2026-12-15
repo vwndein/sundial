@@ -15,7 +15,8 @@ import { nextTerm, termLabel, termSeason } from "./terms";
 export type PlanOptions = {
   startTerm: string; // first term to plan, e.g. "2277" (Fall 2027)
   maxCredits?: number; // per fall/spring term, default 15
-  maxCreditsByTerm?: Record<string, number>; // what-if: overload one term
+  maxCreditsByTerm?: Record<string, number>; // an approved overload for one term (above 19 needs approval)
+  pin?: Record<CourseCode, string>; // the student moved this course to this term
   includeSummer?: boolean; // default false
   summerMaxCredits?: number; // default 6
   notBefore?: Record<CourseCode, string>; // what-if: delay a course to this term or later
@@ -23,6 +24,15 @@ export type PlanOptions = {
   prefer?: Record<string, CourseCode[]>; // the student's own picks for a bucket slot (slot id -> courses)
   avoid?: CourseCode[]; // never auto-pick these
   maxTerms?: number; // safety stop, default 12
+};
+
+// A slot to fill with a course of the student's choice ("any 400-level CSE", "any GCSI course").
+export type Choice = {
+  slotId: string;
+  label: string;
+  filter?: { subjects?: string[]; minLevel?: number; maxLevel?: number; gs?: string; exclude?: string[] };
+  options: CourseCode[]; // named courses, when the slot is a list
+  ideas: CourseCode[]; // a few courses that fit and whose prerequisites the plan covers
 };
 
 export type PlannedCourse = {
@@ -34,6 +44,7 @@ export type PlannedCourse = {
   slots: string[]; // slot ids it fills
   kind: "required" | "pick" | "prerequisite" | "elective";
   retake: boolean;
+  choose?: Choice; // set on "choose a course" placeholders and on the student's own picks
 };
 
 export type PlanTerm = { term: string; label: string; credits: number; courses: PlannedCourse[] };
@@ -45,7 +56,8 @@ export type Plan = {
   notes: string[];
 };
 
-type Item = PlannedCourse & { notBefore?: string; placeholder: boolean; order: number };
+// proxy: for a "choose a course" placeholder, a typical course used to decide when it can be taken.
+type Item = PlannedCourse & { notBefore?: string; placeholder: boolean; order: number; proxy?: CourseCode };
 
 const AUTO_SKIP = (code: CourseCode) => level(code) % 100 >= 84; // internships, honors, topics, research
 
@@ -66,6 +78,25 @@ const offerNote = (c: CatalogCourse | undefined) => {
   return null;
 };
 
+function choiceOf(s: SlotResult, ideas: CourseCode[]): Choice {
+  const r = s.rule;
+  const options: CourseCode[] = [];
+  const walk = (n: SlotResult["rule"]) => {
+    if (!n || options.length >= 60) return;
+    if (n.type === "course") options.push(`${n.course.subject} ${n.course.catalogNbr}`);
+    else if (n.type === "allOf" || n.type === "oneOf") n.args.forEach(walk);
+    else if (n.type === "courseList") n.areas.forEach((a) => a.options.forEach(walk));
+  };
+  walk(r);
+  const filter =
+    r?.type === "courseFilter"
+      ? { subjects: r.subjects, minLevel: r.minLevel, maxLevel: r.maxLevel, gs: r.gs, exclude: r.exclude }
+      : r?.type === "courseList" && r.gs
+        ? { gs: r.gs }
+        : undefined;
+  return { slotId: s.id, label: s.label, filter, options: [...new Set(options)], ideas };
+}
+
 export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord, opts: PlanOptions): Plan {
   const o = {
     maxCredits: 15,
@@ -77,6 +108,7 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
     prefer: {},
     avoid: [],
     maxCreditsByTerm: {},
+    pin: {},
     ...opts,
   } as Required<PlanOptions>;
   const notes: string[] = [];
@@ -116,8 +148,7 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
       if (attempts(code) >= 2) it.flags.push("Already taken twice: a third attempt may need approval.");
     }
     if (c && c.prereqStatus !== "ok") it.flags.push("Prerequisite text not fully understood: check with your advisor.");
-    if (c?.prereq?.ambiguous)
-      it.flags.push(`Prerequisite is ambiguous: ${(c.prereq.ambiguityReason ?? "check with your advisor").replace(/\.+$/, "")}.`);
+    if (c?.prereq?.ambiguous) it.flags.push("Prerequisite wording is ambiguous: open the course for details.");
     items.set(code, it);
     return it;
   };
@@ -146,12 +177,18 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
   };
 
   // ---- 1c. open buckets: the student's picks first, then automatic suggestions
+  // The major's own subjects (CSE, MAT for CS): electives from them are the usual choice, so they score
+  // better than an unrelated course that happens to be on the list (DAT 300 for a CS student).
+  const subjectCount = new Map<string, number>();
+  for (const s of audit.slots.filter((s) => s.set === "major" && s.kind === "fixed"))
+    for (const c of [...s.used, ...s.missing]) subjectCount.set(c.split(" ")[0], (subjectCount.get(c.split(" ")[0]) ?? 0) + 1);
+  const home = new Set([...subjectCount].filter(([, n]) => n >= 3).map(([sub]) => sub));
   const openGs = new Set(audit.slots.filter((s) => s.set === "gs" && s.status === "open").map((s) => s.rule?.type === "courseFilter" ? s.rule.gs : undefined).filter(Boolean) as string[]);
   const fillBucket = (s: SlotResult) => {
     let left = s.credits - s.earned;
     for (const code of o.prefer[s.id] ?? []) {
       if (left <= 0) break;
-      add(code, "pick", `Your pick for ${s.label}.`, s.id);
+      add(code, "pick", `Your pick for ${s.label}.`, s.id).choose = choiceOf(s, []);
       left -= catalog.get(code)?.units ?? 3;
     }
     // Planned courses that also fit (a GS area filled by a course already in the plan costs nothing).
@@ -172,15 +209,37 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
       if (cost >= 50) continue;
       const doubles = c.gsGold.filter((g) => openGs.has(g)).length;
       const steady = c.offering?.pattern === "fall-and-spring" ? 0 : 1;
-      cands.push({ c, score: cost * 10 + steady * 3 - doubles * 4 + (c.prereqStatus === "ok" ? 0 : 5) + level(c.code) / 1000 });
+      const homeBonus = s.set === "major" && home.has(c.code.split(" ")[0]) ? 6 : 0;
+      cands.push({ c, score: cost * 10 + steady * 3 - doubles * 4 - homeBonus + (c.prereqStatus === "ok" ? 0 : 5) + level(c.code) / 1000 });
     }
     cands.sort((a, b) => a.score - b.score || a.c.code.localeCompare(b.c.code));
-    for (const { c } of cands) {
-      if (left <= 0) break;
-      add(c.code, "pick", `Suggested for ${s.label} (you can swap it).`, s.id);
-      left -= c.units;
+    if (cands.length === 0) {
+      notes.push(`${s.label}: no course found for ${left} remaining credits.`);
+      return;
     }
-    if (left > 0) notes.push(`${s.label}: no course found for ${left} remaining credits.`);
+    // Leave the choice to the student: one "choose a course" placeholder per 3 credits, placed in the
+    // term where a typical choice (the best-scoring course) could be taken.
+    const ideas = cands.slice(0, 4).map((x) => x.c.code);
+    for (let i = 0; left > 0; i++) {
+      const proxy = cands[Math.min(i, cands.length - 1)].c.code;
+      const code = `${s.id}#${i + 1}`;
+      items.set(code, {
+        code,
+        title: s.label,
+        units: 3,
+        reasons: [`Choose any course for ${s.label}.`, `Ideas: ${ideas.join(", ")}.`],
+        flags: [],
+        slots: [s.id],
+        kind: "pick",
+        retake: false,
+        placeholder: true,
+        proxy,
+        order: order++,
+        choose: choiceOf(s, ideas),
+      });
+      left -= 3;
+    }
+    return;
   };
   for (const s of audit.slots.filter((s) => s.kind === "bucket" && s.status === "open" && s.set === "major")) fillBucket(s);
   for (const s of audit.slots.filter((s) => s.kind === "bucket" && s.status === "open" && s.set === "gs")) fillBucket(s);
@@ -191,7 +250,7 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
   for (let changed = true, rounds = 0; changed && rounds < 6; rounds++) {
     changed = false;
     for (const it of [...items.values()]) {
-      const r = evalPrereq(catalog.get(it.code)?.prereq?.requires ?? null, { done: assumed(), sameTerm: new Set(), credits: 999, programWords: student.programWords, prefer: planned() });
+      const r = evalPrereq(catalog.get(it.proxy ?? it.code)?.prereq?.requires ?? null, { done: assumed(), sameTerm: new Set(), credits: 999, programWords: student.programWords, prefer: planned() });
       for (const code of r.missing) {
         if (!items.has(code) && !done.has(code)) {
           add(code, "prerequisite", `Prerequisite for ${it.code}.`);
@@ -208,9 +267,12 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
   // ---- 1e. free electives up to the total and the upper-division minimum
   const sum = (f: (it: Item) => boolean) => [...items.values()].filter(f).reduce((n, it) => n + it.units, 0);
   const plannedTotal = audit.totals.earned + audit.totals.inProgress + sum((it) => !it.retake);
-  const plannedUpper = audit.totals.upperDivision + sum((it) => !it.retake && level(it.code) >= 300);
+  // A "choose a course" slot counts as upper division when its typical choice is (CSE 4xx, technical electives).
+  const plannedUpper = audit.totals.upperDivision + sum((it) => !it.retake && level(it.proxy ?? it.code) >= 300);
   let upperGap = Math.max(0, audit.totals.needUpper - plannedUpper);
   let totalGap = Math.max(0, audit.totals.needTotal - plannedTotal);
+  const whyUpper = `Needed for the ${audit.totals.needUpper} upper-division credits: your plan has ${plannedUpper} so far.`;
+  const whyTotal = `Needed to reach ${audit.totals.needTotal} total credits: done ${audit.totals.earned} + taking now ${audit.totals.inProgress} + planned ${plannedTotal - audit.totals.earned - audit.totals.inProgress} = ${plannedTotal}. Some courses count for two requirements (e.g. major + General Studies), so the required list alone is under ${audit.totals.needTotal}.`;
   for (let i = 1; totalGap > 0 || upperGap > 0; i++) {
     const upper = upperGap > 0;
     const code = `${upper ? "UPPER" : "ELECTIVE"} ${i}`;
@@ -218,7 +280,7 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
       code,
       title: upper ? "Upper-division elective (300-400 level)" : "Free elective",
       units: 3,
-      reasons: [upper ? "Needed for the 45 upper-division credits." : "Needed to reach the total credit hours."],
+      reasons: [upper ? whyUpper : whyTotal],
       flags: [],
       slots: [],
       kind: "elective",
@@ -250,9 +312,13 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
   };
 
   const kindRank = { required: 0, prerequisite: 0, pick: 1, elective: 2 };
+  // Read like a catalog: required courses before choices, then the longest prerequisite chain (so graduation
+  // is not delayed), then lower levels first, then the order of the checksheet.
+  const lv = (it: Item) => level(it.proxy ?? it.code);
   const byPriority = (a: Item, b: Item) =>
-    chain(b.code) - chain(a.code) || kindRank[a.kind] - kindRank[b.kind] || level(a.code) - level(b.code) || a.order - b.order;
+    kindRank[a.kind] - kindRank[b.kind] || chain(b.code) - chain(a.code) || lv(a) - lv(b) || a.order - b.order;
 
+  const free = (it: Item) => it.placeholder && !it.proxy; // free electives: any course, any term
   const scheduledIn = new Map<CourseCode, string>();
   const finished = new Map(done);
   let credits = audit.totals.earned + audit.totals.inProgress;
@@ -264,21 +330,37 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
     const cap = o.maxCreditsByTerm[term] ?? (summer ? o.summerMaxCredits : o.maxCredits);
     const chosen: Item[] = [];
     let used = 0;
+    // Courses the student moved here go in first, whatever the rules say; problems become flags.
+    for (const it of items.values()) {
+      if (o.pin[it.code] !== term || scheduledIn.has(it.code)) continue;
+      chosen.push(it);
+      used += it.units;
+      if (!free(it) && !offered(catalog.get(it.proxy ?? it.code), term, true)) it.flags.push(`Moved here by you, but it is usually not offered in ${termLabel(term)}.`);
+      if (!it.reasons.includes("Moved here by you.")) it.reasons.unshift("Moved here by you.");
+    }
+    const pinnedHere = [...chosen];
     const ctx = (sameTerm: Set<CourseCode>): PrereqContext => ({ done: finished, sameTerm, credits, programWords: student.programWords, prefer: planned() });
     // Two passes: courses whose prerequisites are done, then courses that may join them as corequisites.
     for (const pass of [0, 1]) {
       const open = [...items.values()]
-        .filter((it) => !scheduledIn.has(it.code) && !chosen.includes(it))
+        .filter((it) => !scheduledIn.has(it.code) && !chosen.includes(it) && !o.pin[it.code])
         .filter((it) => !it.notBefore || it.notBefore <= term)
-        .filter((it) => it.placeholder ? !summer : offered(catalog.get(it.code), term, o.includeSummer))
-        .filter((it) => it.placeholder || evalPrereq(catalog.get(it.code)?.prereq?.requires ?? null, ctx(pass ? new Set(chosen.map((c) => c.code)) : new Set())).ok)
-        .sort((a, b) => Number(a.placeholder) - Number(b.placeholder) || byPriority(a, b));
+        .filter((it) => (free(it) ? !summer : offered(catalog.get(it.proxy ?? it.code), term, o.includeSummer)))
+        .filter((it) => free(it) || evalPrereq(catalog.get(it.proxy ?? it.code)?.prereq?.requires ?? null, ctx(pass ? new Set(chosen.map((c) => c.code)) : new Set())).ok)
+        .sort((a, b) => Number(free(a)) - Number(free(b)) || byPriority(a, b));
       for (const it of open) {
         if (used + it.units > cap) continue;
         chosen.push(it);
         used += it.units;
       }
     }
+    // Check moved courses against the whole term, so "pre- or corequisite" courses taken alongside count.
+    for (const it of pinnedHere) {
+      const req = catalog.get(it.proxy ?? it.code)?.prereq?.requires ?? null;
+      const r = evalPrereq(req, { done: finished, sameTerm: new Set(chosen.map((c) => c.code)), credits, programWords: student.programWords, prefer: planned() });
+      if (!r.ok && r.missing.length) it.flags.push(`Moved here by you, but ${r.missing.join(", ")} would not be done yet.`);
+    }
+    if (used > cap) notes.push(`${termLabel(term)}: ${used} credits is above your limit of ${cap}.`);
     for (const it of chosen) scheduledIn.set(it.code, term);
     for (const it of chosen) if (!it.placeholder) finished.set(it.code, null);
     credits += used;
@@ -290,7 +372,7 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
     const c = catalog.get(it.code);
     const reasons = [...it.reasons];
     const deps = [...(dependents.get(it.code) ?? [])].filter((d) => items.has(d));
-    if (deps.length) reasons.push(`Unlocks ${deps.slice(0, 4).join(", ")}${deps.length > 4 ? "…" : ""}.`);
+    if (deps.length) reasons.push(`Unlocks ${deps.slice(0, 4).join(", ")}${deps.length > 4 ? ` and ${deps.length - 4} more` : ""}.`);
     const note = it.placeholder ? null : offerNote(c);
     if (note) reasons.push(note);
     const r = evalPrereq(c?.prereq?.requires ?? null, { done: new Map(), sameTerm: new Set(), credits, programWords: student.programWords, prefer: planned() });
@@ -299,13 +381,14 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
     const flags = [...it.flags];
     const unchecked = evalPrereq(c?.prereq?.requires ?? null, { done: finished, sameTerm: new Set(), credits: 999, programWords: student.programWords, prefer: planned() }).notes;
     if (unchecked.length) flags.push(`Also requires: ${[...new Set(unchecked)].slice(0, 3).join("; ")}.`);
-    return { code: it.code, title: it.title, units: it.units, reasons, flags, slots: it.slots, kind: it.kind, retake: it.retake };
+    if (it.placeholder) return { code: it.code, title: it.title, units: it.units, reasons: it.reasons, flags: [], slots: it.slots, kind: it.kind, retake: false, choose: it.choose };
+    return { code: it.code, title: it.title, units: it.units, reasons, flags, slots: it.slots, kind: it.kind, retake: it.retake, choose: it.choose };
   }
 
   const unscheduled = [...items.values()]
     .filter((it) => !scheduledIn.has(it.code))
     .map((it) => {
-      const r = evalPrereq(catalog.get(it.code)?.prereq?.requires ?? null, { done: finished, sameTerm: new Set(), credits, programWords: student.programWords, prefer: planned() });
+      const r = evalPrereq(catalog.get(it.proxy ?? it.code)?.prereq?.requires ?? null, { done: finished, sameTerm: new Set(), credits, programWords: student.programWords, prefer: planned() });
       const why = !r.ok
         ? r.missing.length
           ? `prerequisites not planned: ${r.missing.join(", ")}`

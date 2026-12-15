@@ -234,12 +234,26 @@ function matchSet(
   return slots;
 }
 
+// The student's own GS designations ("counted as HUAD when I took it") on top of the catalog's.
+// Courses not in the catalog at all (transfer credit, old numbers) get an entry so they can count.
+export function withStudentDesignations(catalog: Catalog, student: StudentRecord): Catalog {
+  const extra = student.attempts.filter((a) => a.gs?.length || !catalog.has(a.code));
+  if (extra.length === 0) return catalog;
+  const out = new Map(catalog);
+  for (const a of extra) {
+    const c = out.get(a.code) ?? { code: a.code, title: a.code, units: 3, gsGold: [], prereq: null, prereqStatus: "ok" as const, offering: null };
+    out.set(a.code, { ...c, gsGold: [...new Set([...c.gsGold, ...(a.gs ?? [])])] });
+  }
+  return out;
+}
+
 export function audit(
   student: StudentRecord,
-  catalog: Catalog,
+  baseCatalog: Catalog,
   major: { requirements: Requirement[]; limits?: Limit[]; totalCredits: number | null; upperDivisionCredits: number | null },
   generalStudies: Requirement[] | null,
 ): Audit {
+  const catalog = withStudentDesignations(baseCatalog, student);
   const taken = takenCourses(student, catalog);
   const slots = [
     ...matchSet("major", major.requirements, taken, catalog, major.limits),
