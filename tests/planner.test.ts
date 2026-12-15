@@ -152,7 +152,7 @@ describe("audit", () => {
 
   it("lets one lab course fill both the major's Lab Science and GS SCIT", () => {
     expect(slot("Lab Science (SCIT)").status).toBe("done");
-    expect(a.slots.find((s) => s.set === "gs" && s.label === "General Studies Gold" && s.rule?.type === "courseFilter" && s.rule.gs === "SCIT")!.used).toEqual(["BIO 130", "BIO 160"]);
+    expect(a.slots.find((s) => s.set === "gs" && s.rule?.type === "courseFilter" && s.rule.gs === "SCIT")!.used).toEqual(["BIO 130", "BIO 160"]);
   });
 
   it("marks in-progress courses as in progress", () => {
@@ -210,5 +210,25 @@ describe("plan", () => {
     const twice: StudentRecord = { ...student, attempts: [...student.attempts, { code: "PSY 101", status: "passed", grade: "C" }] };
     const p = buildPlan(audit(twice, catalog, major, gs), catalog, twice, { startTerm: "2277", retake: ["PSY 101"] });
     expect(p.notes.join()).toMatch(/only one retake/);
+  });
+});
+
+describe("prerequisite branches (found on real data, Dec 15)", () => {
+  const SE: PNode = { type: "program", text: "Software Engineering BS major" };
+  const cse340: PNode = {
+    type: "oneOf",
+    args: [all(CS_MAJOR, pc("CSE 310")), all(SE, pc("SER 222")), { type: "program", text: "SCAI graduate student" }],
+  };
+  const ctx = { done: new Map<string, string | null>(), sameTerm: new Set<string>(), credits: 60, programWords: ["Computer Science"] };
+  it("never suggests a branch for another major", () => {
+    expect(evalPrereq(cse340, ctx).missing).toEqual(["CSE 310"]);
+  });
+  it("prefers the branch that uses a course already in the plan", () => {
+    const either: PNode = { type: "oneOf", args: [pc("CPI 485"), pc("CSE 485")] };
+    expect(evalPrereq(either, { ...ctx, prefer: new Set(["CSE 485"]) }).missing).toEqual(["CSE 485"]);
+  });
+  it("reports a requirement no course can fix as blocked", () => {
+    const r = evalPrereq(SE, ctx);
+    expect([r.ok, r.blocked]).toEqual([false, true]);
   });
 });

@@ -109,7 +109,7 @@ async function main() {
     console.log(`Earned ${a.totals.earned} + in progress ${a.totals.inProgress} of ${a.totals.needTotal}; upper division ${a.totals.upperDivision} of ${a.totals.needUpper}`);
     console.log("\nOpen requirements:");
     for (const s of a.slots.filter((s) => s.status === "open")) {
-      const what = s.kind === "fixed" ? s.missing.join(" + ") : `${s.credits - s.earned} of ${s.credits} credits`;
+      const what = s.kind === "fixed" ? s.missing.join(" + ") : `${s.label}: ${s.credits - s.earned} of ${s.credits} credits still needed`;
       console.log(`  [${s.set}] ${s.group}: ${what}${s.notes.length ? `  (${s.notes.join(" ")})` : ""}`);
     }
   }

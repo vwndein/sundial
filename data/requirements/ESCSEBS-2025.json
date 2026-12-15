@@ -2090,20 +2090,46 @@
             "type": "allOf",
             "args": [
               {
-                "type": "course",
-                "course": {
-                  "subject": "ENG",
-                  "catalogNbr": "101",
-                  "title": "First-Year Composition"
-                }
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "ENG",
+                      "catalogNbr": "101",
+                      "title": "First-Year Composition"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "ENG",
+                      "catalogNbr": "107",
+                      "title": "First-Year Composition"
+                    }
+                  }
+                ]
               },
               {
-                "type": "course",
-                "course": {
-                  "subject": "ENG",
-                  "catalogNbr": "102",
-                  "title": "First-Year Composition"
-                }
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "ENG",
+                      "catalogNbr": "102",
+                      "title": "First-Year Composition"
+                    }
+                  },
+                  {
+                    "type": "course",
+                    "course": {
+                      "subject": "ENG",
+                      "catalogNbr": "108",
+                      "title": "First-Year Composition"
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -2114,33 +2140,14 @@
               "catalogNbr": "105",
               "title": "Advanced First-Year Composition"
             }
-          },
-          {
-            "type": "allOf",
-            "args": [
-              {
-                "type": "course",
-                "course": {
-                  "subject": "ENG",
-                  "catalogNbr": "107",
-                  "title": "First-Year Composition"
-                }
-              },
-              {
-                "type": "course",
-                "course": {
-                  "subject": "ENG",
-                  "catalogNbr": "108",
-                  "title": "First-Year Composition"
-                }
-              }
-            ]
           }
         ]
       },
       "minGrade": "C",
       "credits": 6,
-      "notes": [],
+      "notes": [
+        "DARS: (ENG 101 or ENG 107) and (ENG 102 or ENG 108), or ENG 105."
+      ],
       "rawText": "ENG 101 First-Year Composition AND ENG 102 First-Year Composition OR ENG 105 Advanced First-Year Composition OR ENG 107 First-Year Composition AND ENG 108 First-Year Composition",
       "needsReview": false
     }
@@ -2235,7 +2242,8 @@
       "Upper division: 45 (DARS) instead of 46 (checksheet header).",
       "Lab Science: 8 credits from one area + 3 from another; GLG 101 allowed without lab.",
       "Technical Electives: added AME 494 (Media Synthesis), BME 413, CEE 483, EEE 334, EEE 439, SER 416, any CSE 4xx and MAT 3xx/4xx; NOT FROM list.",
-      "Elective caps: FSE 301/CSE 484/FSE 404, CSE 492/493/499, DAT 402 vs CSE 475."
+      "Elective caps: FSE 301/CSE 484/FSE 404, CSE 492/493/499, DAT 402 vs CSE 475.",
+      "First-Year Composition: (ENG 101 or 107) and (ENG 102 or 108), or ENG 105 (DARS accepts ENG 101 + ENG 108; the checksheet pairs 101+102 and 107+108)."
     ]
   }
 }

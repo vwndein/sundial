@@ -803,7 +803,7 @@
             "args": [
               {
                 "type": "program",
-                "text": "Comp Math Sci, Comp Sci, ... major"
+                "text": "Comp Math Sci, Comp Sci, Comp Sys Egr, Data Sci, Egr Mgt, Geo Info Sci, Informatics, or Med Art & Sci (Med Proc) major"
               },
               {
                 "type": "oneOf",
@@ -1150,7 +1150,7 @@
             "args": [
               {
                 "type": "program",
-                "text": "CS BS or CSE BSE major"
+                "text": "Computer Science BS or Computer Systems Engineering BSE major"
               },
               {
                 "type": "oneOf",
@@ -1288,7 +1288,7 @@
             "args": [
               {
                 "type": "program",
-                "text": "CS BS or CSE BSE major"
+                "text": "Computer Science BS or Computer Systems Engineering BSE major"
               },
               {
                 "type": "course",
@@ -1498,7 +1498,7 @@
             "args": [
               {
                 "type": "program",
-                "text": "Biomed Informatics, Comp Sci, ... major"
+                "text": "Biomed Informatics, Comp Sci, Comp Sys Engr, Engr Mgmt, Geo Info Sci, or Media Arts & Sciences (Media Proc) major"
               },
               {
                 "type": "oneOf",
@@ -1558,7 +1558,7 @@
             "args": [
               {
                 "type": "program",
-                "text": "CS BS or CSE BSE major"
+                "text": "Computer Science BS or Computer Systems Engineering BSE major"
               },
               {
                 "type": "oneOf",
@@ -1621,7 +1621,7 @@
             "args": [
               {
                 "type": "program",
-                "text": "Fulton Engineering undergrad, ..."
+                "text": "Fulton Engineering undergrad, Engr Mgmt minor, or Math Concepts of Engr cert student"
               },
               {
                 "type": "oneOf",
@@ -1646,7 +1646,7 @@
           },
           {
             "type": "program",
-            "text": "AI Engr ... grad student"
+            "text": "AI Engr (Ops & Decision Sci) MS, DataSci,Analytics&Engr grad, or Industrl Engr grad student"
           },
           {
             "type": "program",
@@ -3101,7 +3101,7 @@
             "args": [
               {
                 "type": "program",
-                "text": "Journalism ... or Sports Journalism BA major"
+                "text": "Journalism and Mass Communication BA or Sports Journalism BA major"
               },
               {
                 "type": "course",
@@ -3212,7 +3212,7 @@
         "args": [
           {
             "type": "program",
-            "text": "MLFTC ... or Secondary Education major"
+            "text": "MLFTC major, minor, concentration, or certificate student or Secondary Education major"
           },
           {
             "type": "oneOf",
@@ -3334,7 +3334,7 @@
             "args": [
               {
                 "type": "program",
-                "text": "Architectural Studies BSD, ... major"
+                "text": "Architectural Studies BSD, Civil Engineering BSE, Construction Engineering BSE, or Construction Management and Technology BS major"
               },
               {
                 "type": "standing",
@@ -3372,7 +3372,7 @@
             "args": [
               {
                 "type": "program",
-                "text": "Fulton Engineering undergraduate student or MSE minor"
+                "text": "Fulton Engineering undergraduate student or Materials Science and Engineering minor"
               },
               {
                 "type": "course",

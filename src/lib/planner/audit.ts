@@ -153,7 +153,8 @@ function matchSet(
       id: `${set}:${i}`,
       set,
       group: r.group,
-      label: r.rawText.slice(0, 120),
+      // Buckets are named by their rule ("Technical Electives", "400-Level CSE Elective"), not the whole row.
+      label: rule?.type === "courseList" ? rule.name : rule?.type === "courseFilter" ? rule.label : r.rawText.slice(0, 120),
       kind,
       credits: r.credits ?? 0,
       minGrade: r.minGrade,

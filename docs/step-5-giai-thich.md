@@ -46,3 +46,14 @@ Cũng áp dụng `limits` (ví dụ FSE 301 / CSE 484 chỉ một) và `minFromO
 ## 5. Chạy với dữ liệu thật
 
 `data/student.json` (có trong `.gitignore`, không lên GitHub) chứa các môn của bạn theo DARS. `npm run plan` đọc yêu cầu ngành (file verified), catalog, cây prerequisite và quy luật mở lớp từ DB, rồi in audit + lộ trình.
+
+## 6. Lần chạy đầu trên dữ liệu thật (Dec 15): 4 lỗi, đã sửa
+
+| Triệu chứng | Nguyên nhân | Sửa |
+| --- | --- | --- |
+| Audit đòi ENG 102 dù DARS đã xong | Checksheet ghép (101+102) hoặc (107+108); bạn học 101 + 108 | File verified: (101 hoặc 107) và (102 hoặc 108), hoặc 105 |
+| CSE 330/340/355 "cannot meet" | Đáp án viết tay của mình ghi tắt "CS BS or CSE BSE major", không khớp chữ "Computer Science" | Đáp án dùng đúng chữ trong chuỗi; chạy lại `prereq:batch --submit` để lưu lại |
+| Gợi ý SER 222 cho CSE 340 | Nhánh của ngành Software Engineering trông "rẻ nhất" | Nhánh của ngành khác bị đánh dấu `blocked`, không bao giờ được gợi ý |
+| CSE 486 cần "CPI 485" | "CPI 485 or CSE 485" chọn nhánh đầu | Ưu tiên nhánh dùng môn đã có trong lộ trình |
+
+Bài học: audit/planner chỉ tốt bằng dữ liệu đầu vào. Lỗi nằm ở **dữ liệu của bước trước** (đáp án viết tay, file verified), và chỉ lộ ra khi chạy trên hồ sơ thật.

@@ -30,3 +30,10 @@ describe("verified ESCSEBS 2025", () => {
     expect(opts.some((o) => o.startsWith("filter:MAT 300+ <=499 not ") && o.includes("MAT 343"))).toBe(true);
   });
 });
+
+describe("verified ESCSEBS 2025, first-year composition", () => {
+  it("accepts ENG 101 with ENG 108, as DARS does", () => {
+    const fyc = sheet.requirements.find((r) => r.group === "First-Year Composition")!;
+    expect(show(fyc.rule)).toBe("(ENG 101 | ENG 107 + ENG 102 | ENG 108) | ENG 105");
+  });
+});

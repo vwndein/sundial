@@ -87,6 +87,7 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
   const attempts = (code: CourseCode) => student.attempts.filter((a) => a.code === code).length;
 
   const items = new Map<CourseCode, Item>();
+  const planned = () => new Set(items.keys());
   let order = 0;
   const add = (code: CourseCode, kind: Item["kind"], reason: string, slot?: string) => {
     const c = catalog.get(code);
@@ -115,7 +116,8 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
       if (attempts(code) >= 2) it.flags.push("Already taken twice: a third attempt may need approval.");
     }
     if (c && c.prereqStatus !== "ok") it.flags.push("Prerequisite text not fully understood: check with your advisor.");
-    if (c?.prereq?.ambiguous) it.flags.push(`Prerequisite is ambiguous: ${c.prereq.ambiguityReason ?? "check with your advisor"}.`);
+    if (c?.prereq?.ambiguous)
+      it.flags.push(`Prerequisite is ambiguous: ${(c.prereq.ambiguityReason ?? "check with your advisor").replace(/\.+$/, "")}.`);
     items.set(code, it);
     return it;
   };
@@ -139,7 +141,7 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
   };
   const prereqCost = (code: CourseCode) => {
     const c = catalog.get(code);
-    const r = evalPrereq(c?.prereq?.requires ?? null, { done: assumed(), sameTerm: new Set(), credits: 999, programWords: student.programWords });
+    const r = evalPrereq(c?.prereq?.requires ?? null, { done: assumed(), sameTerm: new Set(), credits: 999, programWords: student.programWords, prefer: planned() });
     return r.ok ? 0 : r.missing.length || 50; // missing only a program/standing clause: cannot plan around it
   };
 
@@ -189,7 +191,7 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
   for (let changed = true, rounds = 0; changed && rounds < 6; rounds++) {
     changed = false;
     for (const it of [...items.values()]) {
-      const r = evalPrereq(catalog.get(it.code)?.prereq?.requires ?? null, { done: assumed(), sameTerm: new Set(), credits: 999, programWords: student.programWords });
+      const r = evalPrereq(catalog.get(it.code)?.prereq?.requires ?? null, { done: assumed(), sameTerm: new Set(), credits: 999, programWords: student.programWords, prefer: planned() });
       for (const code of r.missing) {
         if (!items.has(code) && !done.has(code)) {
           add(code, "prerequisite", `Prerequisite for ${it.code}.`);
@@ -233,7 +235,7 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
   const dependents = new Map<CourseCode, Set<CourseCode>>();
   for (const it of items.values()) {
     const req = catalog.get(it.code)?.prereq?.requires ?? null;
-    const r = evalPrereq(req, { done, sameTerm: new Set(), credits: 999, programWords: student.programWords });
+    const r = evalPrereq(req, { done, sameTerm: new Set(), credits: 999, programWords: student.programWords, prefer: planned() });
     for (const code of r.missing) if (items.has(code)) dependents.set(code, (dependents.get(code) ?? new Set()).add(it.code));
   }
   const chainMemo = new Map<CourseCode, number>();
@@ -262,7 +264,7 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
     const cap = o.maxCreditsByTerm[term] ?? (summer ? o.summerMaxCredits : o.maxCredits);
     const chosen: Item[] = [];
     let used = 0;
-    const ctx = (sameTerm: Set<CourseCode>): PrereqContext => ({ done: finished, sameTerm, credits, programWords: student.programWords });
+    const ctx = (sameTerm: Set<CourseCode>): PrereqContext => ({ done: finished, sameTerm, credits, programWords: student.programWords, prefer: planned() });
     // Two passes: courses whose prerequisites are done, then courses that may join them as corequisites.
     for (const pass of [0, 1]) {
       const open = [...items.values()]
@@ -291,11 +293,11 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
     if (deps.length) reasons.push(`Unlocks ${deps.slice(0, 4).join(", ")}${deps.length > 4 ? "…" : ""}.`);
     const note = it.placeholder ? null : offerNote(c);
     if (note) reasons.push(note);
-    const r = evalPrereq(c?.prereq?.requires ?? null, { done: new Map(), sameTerm: new Set(), credits, programWords: student.programWords });
+    const r = evalPrereq(c?.prereq?.requires ?? null, { done: new Map(), sameTerm: new Set(), credits, programWords: student.programWords, prefer: planned() });
     const before = r.missing.filter((m) => scheduledIn.has(m) || done.has(m));
     if (before.length) reasons.push(`After ${before.map((m) => (scheduledIn.has(m) ? `${m} (${termLabel(scheduledIn.get(m)!)})` : m)).join(", ")}.`);
     const flags = [...it.flags];
-    const unchecked = evalPrereq(c?.prereq?.requires ?? null, { done: finished, sameTerm: new Set(), credits: 999, programWords: student.programWords }).notes;
+    const unchecked = evalPrereq(c?.prereq?.requires ?? null, { done: finished, sameTerm: new Set(), credits: 999, programWords: student.programWords, prefer: planned() }).notes;
     if (unchecked.length) flags.push(`Also requires: ${[...new Set(unchecked)].slice(0, 3).join("; ")}.`);
     return { code: it.code, title: it.title, units: it.units, reasons, flags, slots: it.slots, kind: it.kind, retake: it.retake };
   }
@@ -303,11 +305,11 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
   const unscheduled = [...items.values()]
     .filter((it) => !scheduledIn.has(it.code))
     .map((it) => {
-      const r = evalPrereq(catalog.get(it.code)?.prereq?.requires ?? null, { done: finished, sameTerm: new Set(), credits, programWords: student.programWords });
+      const r = evalPrereq(catalog.get(it.code)?.prereq?.requires ?? null, { done: finished, sameTerm: new Set(), credits, programWords: student.programWords, prefer: planned() });
       const why = !r.ok
         ? r.missing.length
           ? `prerequisites not planned: ${r.missing.join(", ")}`
-          : `requirement the planner cannot meet: ${r.notes.join("; ")}`
+          : `requirement the planner cannot meet: ${r.notes.join("; ") || "unknown"}`
         : `not offered in the planned terms`;
       return { code: it.code, why };
     });

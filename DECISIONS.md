@@ -187,3 +187,7 @@ first. GPA, permission and placement clauses cannot be checked and are shown as 
 | Checksheet is not the whole truth | CS 2025: DARS also accepts MAT 275 for Calc III, any CSE 4xx / MAT 3xx-4xx as technical electives, GLG 101 without lab | Verified file per (major, year), changes listed in `review.changes` |
 | Rules only DARS shows | "FSE 301 or CSE 484, not both"; at most 6 hours of CSE 484/492/493/499 | `limits` in the verified file |
 | A D passes the course but not the requirement | CSE 240 with a D: counted as a free elective, slot still unmet (C minimum) | The matcher checks `minGrade` per requirement, not just "passed" |
+| Hand labels must keep the source wording | Hand label "CS BS or CSE BSE major" (abbreviated) did not match the student's "Computer Science", so CSE 330/340/355 looked impossible | Program nodes copy the clause word for word; the planner matches words, not meaning |
+| A branch for another major looks cheapest | CSE 340: the Software Engineering path (SER 222) was suggested to a CS student | Program clauses that do not match the student mark a branch `blocked`; blocked branches are never suggested |
+| "X or Y" where the plan already has Y | CSE 486: "CPI 485 or CSE 485" reported CPI 485 | Prefer branches made of courses already in the plan |
+| Checksheet pairs FYC courses too strictly | ENG 101 + ENG 108 is valid in DARS, not in "(101+102) or 105 or (107+108)" | Verified file: (101 or 107) and (102 or 108), or 105 |
