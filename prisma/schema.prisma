@@ -86,3 +86,30 @@ model OfferingPattern {
 
   @@id([subject, catalogNbr])
 }
+
+// ---------- Step 3: majors and their requirement trees ----------
+
+// One row per bachelor's major, from degrees.asu.edu/sitemap.xml.
+model Program {
+  plan      String   @id // e.g. "ESCSEBS", "BASCMBS"
+  campus    String // "ASU00" in the sitemap URL
+  slug      String // "computer-science"
+  title     String? // "Computer Science, BS", read from the checksheet page
+  college   String? // "CES", "CBA"; read from the major page, needed for the checksheet URL
+  updatedAt DateTime @updatedAt
+}
+
+// Parsed checksheet for one (major, catalog year). Re-fetched when older than 7 days.
+model RequirementSet {
+  plan                 String
+  catalogYear          Int
+  college              String
+  source               String // parsed (verified sets live in data/requirements/*.json)
+  title                String?
+  totalCredits         Float?
+  upperDivisionCredits Float?
+  sheet                Json // Checksheet, see src/lib/requirements/schema.ts
+  fetchedAt            DateTime
+
+  @@id([plan, catalogYear])
+}

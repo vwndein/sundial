@@ -69,6 +69,28 @@ so they count. Each pattern carries a confidence: "low" when a season it depends
 (the scroll parameter was ignored and page 1 came back), it throws instead of looping or saving a partial
 subject.
 
+## 011. Majors from the sitemap, college codes from each major page
+
+The bachelors search page has no JSON API (no request contains a plan code). `degrees.asu.edu/sitemap.xml`
+lists every major as `/bachelors/major/ASU00/{PLAN}/{slug}`; it is published for machines, so it is the
+stable way to read the list (`npm run programs`, one request). The checksheet URL also needs a college code
+(`/checksheet/2025/CBA/BASCMBS/null`), which the sitemap lacks, so `getRequirements` reads it once from the
+major page's checksheet link and stores it on `Program`.
+
+## 012. Requirement sets: verified file > 7-day cache > fresh parse
+
+`getRequirements(plan, year)` returns `data/requirements/{PLAN}-{YEAR}.json` if it exists (checked by hand
+against DARS, committed to git), else the database row if it is under 7 days old, else it fetches the
+checksheet, keeps the raw HTML as a snapshot, parses and stores it. It refuses a page whose plan code or
+catalog year differs from the request, so a redirect or an error page is never stored as requirements.
+
+## 013. A GS designation joined by AND narrows the same course
+
+"PSY Elective AND Social and Behavioral Sciences (SOBE)" is worth 3 credits: one PSY course that carries
+SOBE, not a PSY course plus a SOBE course. The parser attaches the designation to its neighbour
+(`courseFilter.gs`, `courseList.gs`). General Studies Gold itself (9 areas, 35 credits, catalog.asu.edu/ug_gsr)
+is a separate requirement set for catalog years 2024+, and a course may count toward both.
+
 ## Data traps found so far
 
 | Trap | Example | Handling |
@@ -82,7 +104,11 @@ subject.
 | Checksheet lists only 99 of 120 credits | General Studies Gold lives on a separate page (`catalog.asu.edu/ug_gsr`) | Add General Studies as its own requirement set; course designations come from `GSGOLD` |
 | Grade and credits appear twice | desktop columns and `div.mobile-view` | Read the desktop columns only |
 | Course listed twice | AST 112 twice under Lab Science | Drop exact duplicates |
-| Free-text rules | "400-Level CSE Elective" (12 credits), "two lab courses from the same area" | Keep as `text` / `notes`; write those rules by hand |
+| Free-text rules | "400-Level CSE Elective" (12 credits), "two lab courses from the same area" | The elective link carries `level=400-499`, so it becomes a filter; the lab rule stays a note for the planner |
+| Decimal credits | SCM: 50.5 upper-division credits, WPC 148 worth 0.25 | Parse numbers with decimals (50.5 was first read as 5) |
+| GS tag inside course titles | "SCM 300 Global Supply Operations (SUST)" | Strip the tag from the title; designations come from `GSGOLD` |
+| AND that does not add a course | "PSY Elective AND (SOBE)" = one 3-credit course | Attach the designation to the elective (decision 013) |
+| Rules that depend on the student | SCM: WPC 248 for continuing students, WPC 347 for transfers; WPC 150 waived for transfers | Kept as notes; the planner asks the user |
 | Source contradicts itself | 2025 checksheet: 46 upper-division credits in the header, 45 in the notes | Check against DARS |
 | Requirements change by catalog year | CSE 301 (1 credit) in 2025 becomes CSE 300 (3 credits) in 2026 | Requirement trees keyed by catalog year |
 | ASU Online sections | `LOCATION: ASUONLINE`, "available exclusively to ASU Online students" | Flag them; campus students can't take them |

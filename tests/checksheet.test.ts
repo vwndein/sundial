@@ -1,26 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseChecksheet, type Node } from "../src/lib/checksheet/parseChecksheet";
+import { parseChecksheet } from "../src/lib/checksheet/parseChecksheet";
+import { show } from "../src/lib/requirements/schema";
 
 const html = readFileSync(new URL("../samples/checksheet-cs-2025.html", import.meta.url), "utf8");
 const sheet = parseChecksheet(html);
-
-// Compact text form of a tree, easy to compare in tests.
-const show = (n: Node | null): string => {
-  if (!n) return "null";
-  switch (n.type) {
-    case "course":
-      return `${n.course.subject} ${n.course.catalogNbr}`;
-    case "allOf":
-      return `(${n.args.map(show).join(" + ")})`;
-    case "oneOf":
-      return n.args.map(show).join(" | ");
-    case "courseList":
-      return `list:${n.name}`;
-    case "text":
-      return `text:${n.text}`;
-  }
-};
 
 describe("parseChecksheet (CS BS, catalog 2025)", () => {
   it("reads the program totals", () => {
@@ -61,8 +45,27 @@ describe("parseChecksheet (CS BS, catalog 2025)", () => {
     expect(astro.options).toHaveLength(1); // AST 112 is listed twice on the page
   });
 
-  it("keeps free-text rules as text and notices as info rows", () => {
-    expect(sheet.requirements.map((r) => show(r.rule))).toContain("text:400-Level CSE Elective");
+  it("reads the page header (plan, year, college)", () => {
+    expect([sheet.plan, sheet.catalogYear, sheet.college, sheet.title]).toEqual([
+      "ESCSEBS",
+      2025,
+      "CES",
+      "Computer Science, BS",
+    ]);
+  });
+
+  it("turns '400-Level CSE Elective' into a filter (level comes from the link's level=400-499)", () => {
+    const r = sheet.requirements.find((r) => r.credits === 12)!;
+    expect(show(r.rule)).toBe("filter:CSE 400+ <=499");
+    expect(r.needsReview).toBe(false);
+  });
+
+  it("marks the Lab Science list as SCIT", () => {
+    const lab = sheet.requirements.find((r) => r.group === "Lab Science (SCIT)")!;
+    expect(show(lab.rule)).toBe("list:Lab Science [SCIT]");
+  });
+
+  it("keeps notices as info rows", () => {
     expect(sheet.infoRows.some((i) => /Minimum 2.00 Major GPA/.test(i.text))).toBe(true);
   });
 });

@@ -5,6 +5,7 @@
 // - Send exactly what the public page sends: "Authorization: Bearer null". Never send cookies.
 // - At most one request every `minIntervalMs`, and back off on 429 / 5xx.
 
+export const DEGREES_BASE = "https://degrees.asu.edu";
 export const ASU_API_BASE =
   "https://eadvs-cscc-catalog-api.apps.asu.edu/catalog-microservices/api/v1";
 
@@ -59,17 +60,26 @@ export class AsuClient {
   }
 
   async getJson<T = unknown>(path: string, params: Record<string, string | undefined> = {}): Promise<T> {
-    const url = this.buildUrl(path, params);
+    const res = await this.request(this.buildUrl(path, params), {
+      Accept: "application/json",
+      Authorization: "Bearer null",
+    });
+    return (await res.json()) as T;
+  }
+
+  // HTML pages (degrees.asu.edu checksheets, major pages, sitemap). Same politeness rules.
+  async getText(path: string, params: Record<string, string | undefined> = {}): Promise<string> {
+    const res = await this.request(this.buildUrl(path, params), { Accept: "text/html,application/xml" });
+    return res.text();
+  }
+
+  private async request(url: string, headers: Record<string, string>): Promise<Response> {
     for (let attempt = 0; ; attempt++) {
       await this.waitTurn();
       let res: Response;
       try {
         res = await this.fetchImpl(url, {
-          headers: {
-            Accept: "application/json",
-            Authorization: "Bearer null",
-            "User-Agent": this.userAgent,
-          },
+          headers: { ...headers, "User-Agent": this.userAgent },
           credentials: "omit",
         });
       } catch (err) {
@@ -78,7 +88,7 @@ export class AsuClient {
         continue;
       }
       this.requestCount++;
-      if (res.ok) return (await res.json()) as T;
+      if (res.ok) return res;
       if (!RETRYABLE.has(res.status) || attempt >= this.maxRetries) throw new AsuHttpError(res.status, url);
       const retryAfter = Number(res.headers.get("retry-after"));
       await this.sleep(Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : this.backoffMs(attempt));

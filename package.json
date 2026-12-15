@@ -15,7 +15,9 @@
     "ingest": "tsx --env-file=.env scripts/ingest.ts",
     "parse:checksheet": "tsx scripts/parse-checksheet.ts",
     "postinstall": "prisma generate",
-    "ingest:classes": "tsx --env-file=.env scripts/ingest-classes.ts"
+    "ingest:classes": "tsx --env-file=.env scripts/ingest-classes.ts",
+    "programs": "tsx --env-file=.env scripts/programs.ts",
+    "requirements": "tsx --env-file=.env scripts/requirements.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
