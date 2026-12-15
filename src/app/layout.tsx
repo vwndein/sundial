@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import AuthButton from "./AuthButton";
 import "./globals.css";
 
 export const metadata = {
@@ -15,7 +16,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Link href="/" className="brand">
             <span className="brand-dot" aria-hidden /> Sundial
           </Link>
-          <span className="disclaimer">Unofficial. Not affiliated with ASU. Confirm your plan with your advisor.</span>
+          <div className="row">
+            <span className="disclaimer">Unofficial. Not affiliated with ASU. Confirm your plan with your advisor.</span>
+            <AuthButton />
+          </div>
         </header>
         {children}
       </body>

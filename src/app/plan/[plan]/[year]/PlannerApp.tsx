@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { PlanResponse } from "@/lib/server/planService";
 import { termLabel } from "@/lib/planner/terms";
 import { useSaved } from "./state";
+import { useCloudSync, type SyncStatus } from "./sync";
 import ProgressTab from "./ProgressTab";
 import RoadmapTab from "./RoadmapTab";
 import WhatIfTab from "./WhatIfTab";
@@ -11,8 +12,17 @@ import CourseDrawer from "./CourseDrawer";
 
 type Tab = "progress" | "roadmap" | "whatif";
 
-export default function PlannerApp({ plan, year }: { plan: string; year: number }) {
-  const [saved, update, loaded, resetSettings] = useSaved(`sundial:v1:${plan}:${year}`);
+const SYNC_LABEL: Record<SyncStatus, string> = {
+  off: "Saved in this browser only",
+  loading: "Loading your account…",
+  saving: "Saving to your account…",
+  saved: "Saved to your account",
+  error: "Could not reach your account; kept in this browser",
+};
+
+export default function PlannerApp({ plan, year, signedIn, canSignIn }: { plan: string; year: number; signedIn: boolean; canSignIn: boolean }) {
+  const [saved, update, loaded, resetSettings, load] = useSaved(`sundial:v1:${plan}:${year}`);
+  const sync = useCloudSync({ signedIn, plan, year, saved, loaded, load });
   const [data, setData] = useState<PlanResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -68,6 +78,19 @@ export default function PlannerApp({ plan, year }: { plan: string; year: number 
             <span>Catalog {year}–{String(year + 1).slice(2)}</span>
             {data && <span className={`pill ${data.program.source === "verified" ? "verified" : "beta"}`}>{data.program.source === "verified" ? "Verified against DARS" : "Beta"}</span>}
             {busy && <span>Updating…</span>}
+            <span title={signedIn ? undefined : canSignIn ? "Sign in (top right) to keep this plan on other devices." : undefined}>
+              {SYNC_LABEL[sync.status]}
+            </span>
+            {signedIn && sync.status !== "off" && (
+              <button
+                className="ghost small-text"
+                onClick={async () => {
+                  if (confirm("Delete this plan from your account? It stays in this browser.")) await sync.removeFromAccount();
+                }}
+              >
+                Delete from account
+              </button>
+            )}
           </div>
         </div>
       </div>

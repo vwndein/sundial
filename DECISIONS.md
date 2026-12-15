@@ -186,6 +186,15 @@ broken prerequisites or an unusual season become flags, never silent changes. Th
 credits; above that the student sets an approved limit for one term after talking to an advisor. A
 term-by-term template from ASU's Major Map would be a better default, but the CS 2025 Major Map is not published.
 
+## 025. Sign-in only to save across devices; the browser copy stays the default
+
+Sundial works without an account; everything stays in the browser. Signing in (Auth.js v5, GitHub or Google,
+whichever has keys in `.env`) saves the same JSON per (student, major, catalog year) in `SavedPlan`. On open, the
+newer copy wins by `savedAt`; an empty account takes the browser's copy. Changes are saved 1 s after the last edit,
+and a failed save leaves the browser copy untouched. The OAuth access tokens are dropped before they reach the
+database: Sundial never calls GitHub or Google for the student. The student can delete one plan or the whole account
+(`DELETE /api/account`, cascades). Sessions live in the database (no JWT), so signing out on the server ends them.
+
 ## Data traps found so far
 
 | Trap | Example | Handling |

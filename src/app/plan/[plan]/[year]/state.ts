@@ -12,19 +12,25 @@ export type WhatIf = {
   retake?: string[];
 };
 // pins: courses the student moved to a term on the Roadmap (part of their plan, not a what-if).
-export type Saved = { attempts: Attempt[]; prefer: Record<string, string[]>; avoid: string[]; pins: Record<string, string>; whatIf: WhatIf };
+// savedAt: when the student last changed anything, to tell which copy is newer (this browser or the account).
+export type Saved = { attempts: Attempt[]; prefer: Record<string, string[]>; avoid: string[]; pins: Record<string, string>; whatIf: WhatIf; savedAt?: string };
 
 const EMPTY: Saved = { attempts: [], prefer: {}, avoid: [], pins: {}, whatIf: {} };
 
 // Settings saved by an older version may break newer rules (the slider used to go to 21; now 19).
-function migrate(s: Saved): Saved {
+export function migrate(s: Saved): Saved {
   const out = { ...EMPTY, ...s, whatIf: { ...(s.whatIf ?? {}) } };
   if (out.whatIf.maxCredits && out.whatIf.maxCredits > 19) out.whatIf.maxCredits = 19;
   if (out.whatIf.maxCredits && out.whatIf.maxCredits < 12) delete out.whatIf.maxCredits;
   return out;
 }
 
-export function useSaved(key: string): [Saved, (f: (s: Saved) => Saved) => void, boolean, () => void] {
+export function isEmpty(s: Saved) {
+  return !s.attempts.length && !Object.keys(s.pins).length && !Object.keys(s.prefer).length && !s.avoid.length;
+}
+
+// [state, update (a change by the student), loaded, resetSettings, load (replace with a copy from the account)]
+export function useSaved(key: string): [Saved, (f: (s: Saved) => Saved) => void, boolean, () => void, (s: Saved) => void] {
   const [state, setState] = useState<Saved>(EMPTY);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
@@ -36,9 +42,16 @@ export function useSaved(key: string): [Saved, (f: (s: Saved) => Saved) => void,
     }
     setLoaded(true);
   }, [key]);
+  const write = (next: Saved) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(next));
+    } catch {
+      /* keep in memory only */
+    }
+  };
   const update = (f: (s: Saved) => Saved) =>
     setState((prev) => {
-      const next = f(prev);
+      const next = { ...f(prev), savedAt: new Date().toISOString() };
       try {
         localStorage.setItem(key, JSON.stringify(next));
       } catch {
@@ -48,7 +61,12 @@ export function useSaved(key: string): [Saved, (f: (s: Saved) => Saved) => void,
     });
   // Last resort when saved data cannot be used: keep the courses, drop everything else.
   const resetSettings = () => update((s) => ({ ...EMPTY, attempts: s.attempts }));
-  return [state, update, loaded, resetSettings];
+  const load = (s: Saved) => {
+    const next = migrate(s);
+    write(next);
+    setState(next);
+  };
+  return [state, update, loaded, resetSettings, load];
 }
 
 export function upsertAttempt(attempts: Attempt[], a: Attempt): Attempt[] {
