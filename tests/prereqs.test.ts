@@ -152,3 +152,12 @@ describe("prompt examples", () => {
     }
   });
 });
+
+describe("checkParse, cases found in the 68 review strings", () => {
+  it("reads codes without a space and keeps '(or ...)' alternatives", () => {
+    expect([...mentionedCourses("Prerequisite(s): Music student; MUP132 with C or better").required]).toEqual(["MUP 132"]);
+    expect([...mentionedCourses("Prerequisite(s) with C or better: ASM 104 (or BIO 181 or 282)").required].sort()).toEqual(["ASM 104", "BIO 181", "BIO 282"]);
+    expect([...mentionedCourses("Prerequisite(s): BIO 181 (or BIO 188) and BIO 182 (or BIO 187)").required].sort()).toEqual(["BIO 181", "BIO 182", "BIO 187", "BIO 188"]);
+    expect([...mentionedCourses("Prerequisite(s): REA 280 (REA 380)").required]).toEqual(["REA 280"]);
+  });
+});

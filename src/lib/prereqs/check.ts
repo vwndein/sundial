@@ -6,7 +6,8 @@
 // `checkParse` lists what is missing or extra; the caller asks the model again with that list.
 import { coursesIn, type PNode, type PrereqParse } from "./schema";
 
-const COURSE = /\b([A-Z]{2,4})\s+(\d{3}[A-Z]?)\b(?![-\d])|\b(\d{3}[A-Z]?)\b(?![-\d.])(?!\s*hours)/g;
+// "CSE 110" and "CSE110" (both appear), then bare numbers that reuse the last subject.
+const COURSE = /\b([A-Z]{2,4})\s*(\d{3}[A-Z]?)\b(?![-\d])|\b(\d{3}[A-Z]?)\b(?![-\d.])(?!\s*hours)/g;
 const EXCLUSION = /may not enroll|students who have credit/i;
 
 // Courses named in the text: those in requirement clauses, and those in "Credit is allowed for only".
@@ -16,7 +17,8 @@ export function mentionedCourses(text: string): { required: Set<string>; credit:
   for (const seg of text.split(/;| OR /)) {
     if (EXCLUSION.test(seg)) continue; // "students who have credit for X may not enroll": not a requirement
     const target = /^\s*credit\b/i.test(seg) ? credit : required;
-    const clean = seg.replace(/\([^)]*\)/g, " "); // old numbers and topics: "REA 280 (REA 380)"
+    // Drop old numbers and topics, "REA 280 (REA 380)", but keep alternatives, "ASM 104 (or BIO 181 or 282)".
+    const clean = seg.replace(/\(([^)]*)\)/g, (all, inner: string) => (/^\s*(or|and)\b/i.test(inner) ? ` ${inner} ` : " "));
     let subject: string | null = null;
     for (const m of clean.matchAll(COURSE)) {
       if (m[1]) {

@@ -133,6 +133,14 @@ Prompt p3 scored 93.8% exact on the eval set (course recall and precision 100%, 
 3 are the strings labelled ambiguous and 1 is CSE 240, which the model groups wrongly. `prereq:batch --submit`
 first stores the 81 hand-labelled answers as `model = "hand"`, so those strings never use a model answer.
 
+## 019. The check must not be stricter than the text
+
+Full run (Dec 15): 3,984 of 4,052 strings ok, 68 in review. Reading the review rows showed most were the
+check's fault, not the model's: codes written without a space ("MUP132", "CSE110") and alternatives in
+parentheses ("ASM 104 (or BIO 181 or 282)") that the check had thrown away as old numbers. Both are fixed,
+and `npm run prereq:recheck` re-checks stored answers without calling the model. "Complete three from
+CRJ 100, 302, ..." (k of n) has no node type yet and stays in review.
+
 ## Data traps found so far
 
 | Trap | Example | Handling |
