@@ -141,6 +141,25 @@ parentheses ("ASM 104 (or BIO 181 or 282)") that the check had thrown away as ol
 and `npm run prereq:recheck` re-checks stored answers without calling the model. "Complete three from
 CRJ 100, 302, ..." (k of n) has no node type yet and stays in review.
 
+## 020. Audit: most specific slot first; GS matched separately
+
+Within the major a course fills one slot, and slots are filled from the most specific (named courses) to
+the broadest (the list or filter that accepts the most catalog courses). This is a greedy order, not a full
+bipartite matching: it is simple to explain and gave the same assignment as DARS on the CS 2025 audit.
+General Studies Gold is a second, independent matching, so one course can fill a major slot and a GS area,
+as DARS does (BIO 130 for Lab Science and SCIT). A grade below the slot minimum leaves the slot open but
+still earns credit.
+
+## 021. Planner: needs first, then a greedy term-by-term schedule
+
+The planner first lists what is needed: missing named courses, picks for open credit buckets (a course that
+also fills an open GS area scores higher; internships, honors and topics courses are never auto-picked),
+the prerequisites those picks still need (a low grade in a prerequisite plans a retake), then free and
+upper-division electives up to 120 / 45. It then fills each term up to the credit limit with courses whose
+prerequisites are done, that are offered that season (from the Step 2 patterns), longest prerequisite chain
+first. GPA, permission and placement clauses cannot be checked and are shown as flags. What-if options
+(credit limit, summer, delay, retake) rerun the same function and compare graduation terms.
+
 ## Data traps found so far
 
 | Trap | Example | Handling |

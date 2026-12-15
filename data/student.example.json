@@ -1,0 +1,10 @@
+{
+  "programWords": ["Computer Science", "Comp Sci", "Cmp Sci", "Fulton", "Engineering undergrad", "Engr undergrad"],
+  "attempts": [
+    { "code": "CSE 110", "status": "passed", "grade": "A", "term": "2257" },
+    { "code": "MAT 265", "status": "passed", "grade": "B+", "term": "2257" },
+    { "code": "CSE 205", "status": "passed", "grade": "B", "term": "2261" },
+    { "code": "CSE 240", "status": "passed", "grade": "D", "term": "2267" },
+    { "code": "CSE 230", "status": "inProgress", "term": "2271" }
+  ]
+}
