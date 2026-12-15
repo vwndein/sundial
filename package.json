@@ -17,9 +17,13 @@
     "postinstall": "prisma generate",
     "ingest:classes": "tsx --env-file=.env scripts/ingest-classes.ts",
     "programs": "tsx --env-file=.env scripts/programs.ts",
-    "requirements": "tsx --env-file=.env scripts/requirements.ts"
+    "requirements": "tsx --env-file=.env scripts/requirements.ts",
+    "prereq:export": "tsx --env-file=.env scripts/prereq-export.ts",
+    "prereq:eval": "tsx --env-file=.env scripts/prereq-eval.ts",
+    "prereq:batch": "tsx --env-file=.env scripts/prereq-batch.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@prisma/client": "^6.19.3",
     "cheerio": "^1.2.0",
     "next": "^15.5.29",

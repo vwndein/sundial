@@ -113,3 +113,32 @@ model RequirementSet {
 
   @@id([plan, catalogYear])
 }
+
+// ---------- Step 4: prerequisite text -> tree ----------
+
+// One row per distinct prerequisite string (Course.enrollReq), keyed by a hash of the text.
+model PrereqParse {
+  hash          String   @id // reqHash(text), see src/lib/prereqs/schema.ts
+  text          String
+  promptVersion String // a newer prompt makes older rows stale
+  model         String
+  status        String // pending | ok | retry (failed the check once) | review (failed twice) | errored (API error)
+  result        Json? // PrereqParse
+  ambiguous     Boolean  @default(false)
+  error         String? // JSON list of problems found by checkParse, or the API error
+  attempts      Int      @default(0)
+  batchId       String?
+  updatedAt     DateTime @updatedAt
+
+  @@index([status])
+}
+
+model PrereqBatch {
+  id            String    @id // msgbatch_...
+  promptVersion String
+  model         String
+  requests      Int
+  status        String // in_progress | ended | collected
+  createdAt     DateTime  @default(now())
+  collectedAt   DateTime?
+}

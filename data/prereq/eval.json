@@ -1,0 +1,3914 @@
+[
+  {
+    "id": "a87644fb9222d3a1b587d92221dd757a",
+    "text": "Prerequisite(s): minimum 45 hours OR Visiting University Student",
+    "usedBy": [
+      "CSE 300",
+      "MAT 495",
+      "ABS 302",
+      "ABS 367",
+      "ABS 369"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "standing",
+            "minCredits": 45,
+            "text": "minimum 45 hours"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "63f9d16fdf334c9158e8c542d4c1da75",
+    "text": "Prerequisite(s): Barrett Honors student",
+    "usedBy": [
+      "CSE 492",
+      "DST 492",
+      "MAT 298",
+      "MAT 492",
+      "ABS 492"
+    ],
+    "expected": {
+      "requires": {
+        "type": "program",
+        "text": "Barrett Honors student"
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "58b2c41033708181e04026cf281f5287",
+    "text": "Prerequisite(s): Barrett Honors student; ENG 101, 105, or 107 with C or better",
+    "usedBy": [
+      "CSE 493",
+      "DST 493",
+      "MAT 493",
+      "ABS 493",
+      "ACC 493"
+    ],
+    "expected": {
+      "requires": {
+        "type": "allOf",
+        "args": [
+          {
+            "type": "program",
+            "text": "Barrett Honors student"
+          },
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "101",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "105",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "107",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "28f66135e2e6b5826e157ddebaf76752",
+    "text": "Prerequisite(s): ENG 102, 105, or 108 with C or better OR Visiting University Student",
+    "usedBy": [
+      "DST 322",
+      "AIS 210",
+      "AIS 310",
+      "COM 428",
+      "DCE 402"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "102",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "105",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "108",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "93a2ef98c1d4c4cf7327d285792b1f5d",
+    "text": "Prerequisite(s): minimum 45 hours",
+    "usedBy": [
+      "MAT 484",
+      "MAT 499",
+      "ABS 362",
+      "ABS 381",
+      "ABS 430"
+    ],
+    "expected": {
+      "requires": {
+        "type": "standing",
+        "minCredits": 45,
+        "text": "minimum 45 hours"
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "7b652e733f0b3027327d9ff7ba3eba94",
+    "text": "Prerequisite(s): ENG 101, 105, or 107 with C or better OR Visiting University Student",
+    "usedBy": [
+      "AMS 201",
+      "ARB 341",
+      "ARB 351",
+      "ARS 262",
+      "ASB 412"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "101",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "105",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "107",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "80dab8273e19ba81fb58bf76cfb2ca36",
+    "text": "Prerequisite(s): admission to the Professional Program",
+    "usedBy": [
+      "ECD 341",
+      "ECD 302",
+      "BLE 335",
+      "BLE 396",
+      "BLE 397"
+    ],
+    "expected": {
+      "requires": {
+        "type": "program",
+        "text": "admission to the Professional Program"
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "9a3b1b68ec11305a650cab91c5f6872d",
+    "text": "Prerequisite(s): ENG 102, 105, or 108 with C or better; minimum 30 hours OR Visiting University Student",
+    "usedBy": [
+      "CEL 308",
+      "CEL 331",
+      "CEL 352",
+      "CEL 371",
+      "CEL 394"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "102",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "105",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "108",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "standing",
+                "minCredits": 30,
+                "text": "minimum 30 hours"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "dcdb8134a71bf6db68e73f6dab636e0a",
+    "text": "Prerequisite(s): ENG 101, 105, or 107 with C or better",
+    "usedBy": [
+      "AIS 498",
+      "AME 498",
+      "APA 498",
+      "ARA 498",
+      "ARS 498"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "subject": "ENG",
+            "catalogNbr": "101",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "course",
+            "subject": "ENG",
+            "catalogNbr": "105",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "course",
+            "subject": "ENG",
+            "catalogNbr": "107",
+            "minGrade": "C",
+            "timing": "before"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "d0d1de36aa3374a2da0c3098d2629586",
+    "text": "Prerequisite(s): minimum 30 hours OR Visiting University Student",
+    "usedBy": [
+      "AIS 394",
+      "AMS 330",
+      "CHS 300",
+      "CHS 394",
+      "COM 310"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "standing",
+            "minCredits": 30,
+            "text": "minimum 30 hours"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "02dd5b42aa2f841cfb3bd81a36d35306",
+    "text": "Prerequisite(s): minimum 2.00 GPA OR Visiting University Student",
+    "usedBy": [
+      "COM 494",
+      "COM 110",
+      "COM 250",
+      "COM 263",
+      "COM 353"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "gpa",
+            "min": 2.0
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "470e5093413b340566e6332a027f4a03",
+    "text": "Prerequisite(s): ENG 102, 105, or 108 with C or better; minimum 24 hours OR Visiting University Student",
+    "usedBy": [
+      "JUS 301",
+      "JUS 308",
+      "JUS 350",
+      "JUS 370",
+      "JUS 374"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "102",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "105",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "108",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "standing",
+                "minCredits": 24,
+                "text": "minimum 24 hours"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "0b1824c9df781aec8891dedc191381dd",
+    "text": "Prerequisite(s): ENG 102, 105, or 108 with C or better (FYC)",
+    "usedBy": [
+      "ENG 214",
+      "ENG 218",
+      "ENG 243",
+      "ENG 315",
+      "ENG 325"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "subject": "ENG",
+            "catalogNbr": "102",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "course",
+            "subject": "ENG",
+            "catalogNbr": "105",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "course",
+            "subject": "ENG",
+            "catalogNbr": "108",
+            "minGrade": "C",
+            "timing": "before"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "a0ceea53fde619f17f2871924a189ff9",
+    "text": "Prerequisite(s): advancement into the upper-division traditional BSN Nursing program",
+    "usedBy": [
+      "NUR 326",
+      "NUR 336",
+      "NUR 337",
+      "NUR 346",
+      "NUR 347"
+    ],
+    "expected": {
+      "requires": {
+        "type": "program",
+        "text": "advancement into the upper-division traditional BSN Nursing program"
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "c9abb757c7eb67c500c723e823841e6d",
+    "text": "Prerequisite(s): ENG 102, 105, or 108 with C or better; minimum 45 hours OR Visiting University Student",
+    "usedBy": [
+      "ENG 419",
+      "ENG 482",
+      "HCI 313",
+      "HCI 344",
+      "HCI 412"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "102",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "105",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "108",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "standing",
+                "minCredits": 45,
+                "text": "minimum 45 hours"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "13a838e7b7dd21be6c5e6a836c5740d9",
+    "text": "Prerequisite(s): minimum 25 hours OR Visiting University Student",
+    "usedBy": [
+      "KIN 494",
+      "POS 300",
+      "POS 305",
+      "POS 313",
+      "POS 314"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "standing",
+            "minCredits": 25,
+            "text": "minimum 25 hours"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "d6ab2444a3c215e31670fd4def0e4d8e",
+    "text": "Prerequisite(s): CRJ 100 with C or better; minimum junior standing OR Visiting University Student",
+    "usedBy": [
+      "CRJ 403",
+      "CRJ 404",
+      "CRJ 405",
+      "CRJ 406",
+      "CRJ 408"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "CRJ",
+                "catalogNbr": "100",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "standing",
+                "minCredits": 56,
+                "text": "minimum junior standing"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "50f1b0232c1b462992bcb344d2de73dd",
+    "text": "Prerequisite(s): ENG 102, 105, or 108 with C or better",
+    "usedBy": [
+      "CRJ 300",
+      "ENG 304",
+      "ENG 392",
+      "IAP 331",
+      "LAS 351"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "subject": "ENG",
+            "catalogNbr": "102",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "course",
+            "subject": "ENG",
+            "catalogNbr": "105",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "course",
+            "subject": "ENG",
+            "catalogNbr": "108",
+            "minGrade": "C",
+            "timing": "before"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "89d65a51d2cf1ad0c363dd56dc352433",
+    "text": "Pre-requisite: Barrett Honors student",
+    "usedBy": [
+      "ADE 492",
+      "APH 492",
+      "ARE 492",
+      "CDE 497",
+      "COM 497"
+    ],
+    "expected": {
+      "requires": {
+        "type": "program",
+        "text": "Barrett Honors student"
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "d48b1be5e17479460d493a03fd7aa66b",
+    "text": "Prerequisite(s): Nursing Accelerated BSN major",
+    "usedBy": [
+      "NUR 310",
+      "NUR 320",
+      "NUR 321",
+      "NUR 327",
+      "NUR 328"
+    ],
+    "expected": {
+      "requires": {
+        "type": "program",
+        "text": "Nursing Accelerated BSN major"
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "20e2f70ecbc87b90f9dea338d03873e7",
+    "text": "Prerequisite(s): MAT 265 or 270 with C or better; Credit is allowed for only MAT 266 or MAT 271 OR Visiting University Student",
+    "usedBy": [
+      "MAT 266",
+      "MAT 271"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "MAT",
+                "catalogNbr": "265",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "MAT",
+                "catalogNbr": "270",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "MAT 266",
+        "MAT 271"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "3597da2ace1c72a6241182dfde811bfa",
+    "text": "Prereq w/min C: Comp Math Sci, Comp Sci, Comp Sys Egr, Data Sci, Egr Mgt, Geo Info Sci, Informatics, or Med Art & Sci (Med Proc) major; CSE 220 or 240; MAT 243 or 300 OR Engineering grad stdnt; Credit for CSE 310 or TGM 410 OR Visiting University Student",
+    "usedBy": [
+      "CSE 310",
+      "TGM 410"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Comp Math Sci, Comp Sci, ... major"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "220",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "240",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "MAT",
+                    "catalogNbr": "243",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "MAT",
+                    "catalogNbr": "300",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Engineering grad stdnt"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "CSE 310",
+        "TGM 410"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "7cf3910a2d1ccb0dbac17cbf41c03a01",
+    "text": "Prerequisite(s): ACO 102 with C or better OR CSE 205 with C or better OR Geographic Information Science major; GIS 222 with C or better OR SCAI graduate student; Credit is allowed for only ACO 240 or CSE 240 OR Visiting University Student",
+    "usedBy": [
+      "CSE 240",
+      "ACO 240"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "subject": "ACO",
+            "catalogNbr": "102",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "course",
+            "subject": "CSE",
+            "catalogNbr": "205",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Geographic Information Science major"
+              },
+              {
+                "type": "course",
+                "subject": "GIS",
+                "catalogNbr": "222",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "SCAI graduate student"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "ACO 240",
+        "CSE 240"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "b508b472532a66d9ac5c27d255c0f3f4",
+    "text": "Prereq(s): degree-seeking student; CSE 100 or 110 w/C or better; CSE 120, EEE 120 or SER 232 w/C or better OR Elec Engr major; CSE 100 or 110; CSE 120 or EEE 120 OR SCAI grad student; Credit allowed for CSE 230 or EEE 230 OR Visiting University Student",
+    "usedBy": [
+      "CSE 230",
+      "EEE 230"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "degree-seeking student"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "100",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "110",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "120",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "EEE",
+                    "catalogNbr": "120",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "SER",
+                    "catalogNbr": "232",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Elec Engr major"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "100",
+                    "minGrade": null,
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "110",
+                    "minGrade": null,
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "120",
+                    "minGrade": null,
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "EEE",
+                    "catalogNbr": "120",
+                    "minGrade": null,
+                    "timing": "before"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "SCAI grad student"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "CSE 230",
+        "EEE 230"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "05118642d83e61c7f13d9ef87f54091f",
+    "text": "Prerequisite(s): Computer Science BS or Informatics BS major; CPI 485 or CSE 485 with C or better; ENG 101, 105, or 107 with C or better; senior standing or postbaccalaureate student; Credit is allowed for only CSE 424 or CSE 486",
+    "usedBy": [
+      "CSE 486"
+    ],
+    "expected": {
+      "requires": {
+        "type": "allOf",
+        "args": [
+          {
+            "type": "program",
+            "text": "Computer Science BS or Informatics BS major"
+          },
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "CPI",
+                "catalogNbr": "485",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "485",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "101",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "105",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "107",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "standing",
+                "minCredits": 87,
+                "text": "senior standing"
+              },
+              {
+                "type": "program",
+                "text": "postbaccalaureate student"
+              }
+            ]
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "CSE 424",
+        "CSE 486"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "0f4c596ebdb590023d584b11e70fa32b",
+    "text": "Prerequisite(s) with C or better: Computer Science BS or Computer Systems Engineering BSE major; CSE 230 or EEE 230; CSE 310 OR Software Engineering BS major; CSE 230 or EEE 230; SER 222 OR SCAI graduate student OR Visiting University Student",
+    "usedBy": [
+      "CSE 340"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "CS BS or CSE BSE major"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "230",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "EEE",
+                    "catalogNbr": "230",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "310",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Software Engineering BS major"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "230",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "EEE",
+                    "catalogNbr": "230",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "course",
+                "subject": "SER",
+                "catalogNbr": "222",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "SCAI graduate student"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "2811404041fdab0080bbb8795a40dcc5",
+    "text": "Prerequisite(s): MAT 266 or 271 with C or better; Credit is allowed for only MAT 267 or 272 OR Visiting University Student",
+    "usedBy": [
+      "MAT 267"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "MAT",
+                "catalogNbr": "266",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "MAT",
+                "catalogNbr": "271",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "MAT 267",
+        "MAT 272"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "587f4d083a288b26515be78efc541485",
+    "text": "Prerequisite(s): Computer Science BS or Computer Systems Engineering BSE major; CSE 310 with C or better OR Software Engineering BS major; SER 222 with C or better OR SCAI graduate student OR Visiting University Student",
+    "usedBy": [
+      "CSE 355"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "CS BS or CSE BSE major"
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "310",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Software Engineering BS major"
+              },
+              {
+                "type": "course",
+                "subject": "SER",
+                "catalogNbr": "222",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "SCAI graduate student"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "603f07d5cda0b1c42e9eae30ecd671f1",
+    "text": "Prerequisite(s): CSE 100 or 110 with C or better OR SCAI graduate student; Credit is allowed for only ACO 102 or CSE 205 OR Visiting University Student",
+    "usedBy": [
+      "CSE 205"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "100",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "110",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "SCAI graduate student"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "ACO 102",
+        "CSE 205"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "64c3822ca729007429f214cc9a3493bf",
+    "text": "Prerequisite(s): ACO 240, CIS 235, CIS 236, CSE 220, or CSE 240 with C or better; CSE 230 with C or better; Pre- or corequisite(s): ACO 201, CSE 310, SER 222, or TGM 410 with C or better if completed OR Visiting University Student",
+    "usedBy": [
+      "CSE 365"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "ACO",
+                    "catalogNbr": "240",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "CIS",
+                    "catalogNbr": "235",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "CIS",
+                    "catalogNbr": "236",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "220",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "240",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "230",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "ACO",
+                    "catalogNbr": "201",
+                    "minGrade": "C",
+                    "timing": "concurrent"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "310",
+                    "minGrade": "C",
+                    "timing": "concurrent"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "SER",
+                    "catalogNbr": "222",
+                    "minGrade": "C",
+                    "timing": "concurrent"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "TGM",
+                    "catalogNbr": "410",
+                    "minGrade": "C",
+                    "timing": "concurrent"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "7b18c138adfd66aca11a653d325259c3",
+    "text": "Prerequisite(s): Biomed Informatics, Comp Sci, Comp Sys Engr, Engr Mgmt, Geo Info Sci, or Media Arts & Sciences (Media Proc) major; BMI 310, CSE 220, or CSE 240 with C or better OR Comp Sci or Software Engr graduate student OR Visiting University Student",
+    "usedBy": [
+      "CSE 360"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Biomed Informatics, Comp Sci, ... major"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "BMI",
+                    "catalogNbr": "310",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "220",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "240",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Comp Sci or Software Engr graduate student"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "8867f369e71c57f493b134c553788c60",
+    "text": "Prerequisite(s): Computer Science BS or Computer Systems Engineering BSE major; CSE 230 or EEE 230 with C or better; CSE 310 with C or better OR SCAI graduate student; Credit is allowed for only ACO 350 or CSE 330 OR Visiting University Student",
+    "usedBy": [
+      "CSE 330"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "CS BS or CSE BSE major"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "CSE",
+                    "catalogNbr": "230",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "EEE",
+                    "catalogNbr": "230",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "310",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "SCAI graduate student"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "ACO 350",
+        "CSE 330"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "b4ad0bda1e0cffbe1e9161390a9a4f0b",
+    "text": "Prereq(s): Fulton Engineering undergrad, Engr Mgmt minor, or Math Concepts of Engr cert student; MAT 266 or 271 with C or better OR AI Engr (Ops & Decision Sci) MS, DataSci,Analytics&Engr grad, or Industrl Engr grad student OR Visiting University Student",
+    "usedBy": [
+      "IEE 380"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Fulton Engineering undergrad, ..."
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "MAT",
+                    "catalogNbr": "266",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "MAT",
+                    "catalogNbr": "271",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "AI Engr ... grad student"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "d1ebd44de52aa82d8e5d56184359315b",
+    "text": "Prereqs w/C or better: Comp Sci BS; CSE 301; CSE 330; CSE 340; CSE 355; CSE 360; ENG 101, 105 or 107 OR Informatics BS; CSE 463; ENG 101, 105 or 107; Pre- or coreq: Informatics BS; CPI 350 w/C or better if completed; Credit allowed for CSE 423 or CSE 485",
+    "usedBy": [
+      "CSE 485"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Comp Sci BS"
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "301",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "330",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "340",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "355",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "360",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "101",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "105",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "107",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Informatics BS"
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "463",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "101",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "105",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "107",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "course",
+                "subject": "CPI",
+                "catalogNbr": "350",
+                "minGrade": "C",
+                "timing": "concurrent"
+              }
+            ]
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "CSE 423",
+        "CSE 485"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "f1712fb5d905737d77456a632b673ebb",
+    "text": "Prerequisite(s): MAT 210, 251, 265, or 270 with C or better; minimum sophomore standing OR Visiting University Student",
+    "usedBy": [
+      "MAT 243"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "MAT",
+                    "catalogNbr": "210",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "MAT",
+                    "catalogNbr": "251",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "MAT",
+                    "catalogNbr": "265",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "MAT",
+                    "catalogNbr": "270",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "standing",
+                "minCredits": 25,
+                "text": "minimum sophomore standing"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "f32a6845f49d89bc531d18361aecda1c",
+    "text": "Prerequisite(s): MAT 266 or 271 with C or better; Credit is allowed for only MAT 342 or MAT 343 OR Visiting University Student",
+    "usedBy": [
+      "MAT 343"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "MAT",
+                "catalogNbr": "266",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "MAT",
+                "catalogNbr": "271",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "MAT 342",
+        "MAT 343"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "640a1104c8e66309f3e5a14fbe0d6dd8",
+    "text": "Prerequisite(s): New College of Interdisciplinary Arts and Sciences major; Credit is allowed only for ASU 101 or NEW 101 OR Visiting University Student",
+    "usedBy": [
+      "NEW 101"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "program",
+            "text": "New College of Interdisciplinary Arts and Sciences major"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "ASU 101",
+        "NEW 101"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "408a0d6bf1e8f9324b82e32060d612fe",
+    "text": "Corequisite(s): NUR 475; Pre- or corequisite(s): NUR 311 with C or better if completed; NUR 330 with C or better if completed; NUR 356 with C or better if completed; NUR 366 with Y grade if completed",
+    "usedBy": [
+      "NUR 415"
+    ],
+    "expected": {
+      "requires": {
+        "type": "allOf",
+        "args": [
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "475",
+            "minGrade": null,
+            "timing": "concurrent"
+          },
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "311",
+            "minGrade": "C",
+            "timing": "concurrent"
+          },
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "330",
+            "minGrade": "C",
+            "timing": "concurrent"
+          },
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "356",
+            "minGrade": "C",
+            "timing": "concurrent"
+          },
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "366",
+            "minGrade": "Y",
+            "timing": "concurrent"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "5e31069fd217496671d8ebe456bd730c",
+    "text": "Prerequisite(s): minimum 45 hours; Credit is allowed for only SOC 303 or TCL 303 OR Visiting University Student",
+    "usedBy": [
+      "SOC 303",
+      "TCL 303"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "standing",
+            "minCredits": 45,
+            "text": "minimum 45 hours"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "SOC 303",
+        "TCL 303"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "533b46b4ef108a8d45fe207b8fed131d",
+    "text": "Credit is allowed for only MUE 101 or MUE 194 (ASU School of Music Experience for Music Education) OR Visiting University Student",
+    "usedBy": [
+      "MUE 101"
+    ],
+    "expected": {
+      "requires": null,
+      "creditOnlyOne": [
+        "MUE 101",
+        "MUE 194"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "4019c816d89dd8ae700537b575ed2d78",
+    "text": "Prerequisite(s): NLM 320; Pre- or corequisite(s): NLM 420; Credit is allowed for only NLM 440 or NLM 494 (CNP Certification) or NLM 598 (CNP Certification) OR Visiting University Student",
+    "usedBy": [
+      "NLM 440"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "NLM",
+                "catalogNbr": "320",
+                "minGrade": null,
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "NLM",
+                "catalogNbr": "420",
+                "minGrade": null,
+                "timing": "concurrent"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "NLM 440",
+        "NLM 494",
+        "NLM 598"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "b4c13fd21efc6e2ced6b4126e82d8061",
+    "text": "Prerequisite(s): FRE 311; FRE 312 OR Visiting University Student",
+    "usedBy": [
+      "FRE 319"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "FRE",
+                "catalogNbr": "311",
+                "minGrade": null,
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "FRE",
+                "catalogNbr": "312",
+                "minGrade": null,
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "6d160fccfc62c52804f121590873523b",
+    "text": "Prerequisite(s): FIN 300, FIN 302, FIN 303, or REA 280 (REA 380) with C or better; minimum 2.50 GPA; minimum 56 hours OR Visiting University Student",
+    "usedBy": [
+      "REA 401",
+      "REA 456"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "FIN",
+                    "catalogNbr": "300",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "FIN",
+                    "catalogNbr": "302",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "FIN",
+                    "catalogNbr": "303",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "REA",
+                    "catalogNbr": "280",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "gpa",
+                "min": 2.5
+              },
+              {
+                "type": "standing",
+                "minCredits": 56,
+                "text": "minimum 56 hours"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "2d7db225bf5981c83a1a9615041d7396",
+    "text": "Prerequisite(s): minimum 30 hours; minimum 2.00 GPA OR Visiting University Student",
+    "usedBy": [
+      "COM 424",
+      "COM 429",
+      "COM 458"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "standing",
+                "minCredits": 30,
+                "text": "minimum 30 hours"
+              },
+              {
+                "type": "gpa",
+                "min": 2.0
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "4a00b3b46541fdc010e430cf4af42b36",
+    "text": "Prerequisite(s): minimum 15 hours OR ENG 101, 105, or 107 with C or better; Credit is allowed for only SCN 205 or SCN 305 or SCN 505 OR Visiting University Student",
+    "usedBy": [
+      "SCN 305"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "standing",
+            "minCredits": 15,
+            "text": "minimum 15 hours"
+          },
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "101",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "105",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "107",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "SCN 205",
+        "SCN 305",
+        "SCN 505"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "d683e424f9ad1efe0723bbc470b01497",
+    "text": "Prerequisite(s): POR 102 with C or better; Students who have credit for POR 202 or POR 301 (POR 320) or POR 302 (POR 321) or POR 313 or POR 314 may not enroll in POR 201 OR Visiting University Student",
+    "usedBy": [
+      "POR 201"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "subject": "POR",
+            "catalogNbr": "102",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "0a2c8c4ba088da12aa8206dbd40d3237",
+    "text": "Prerequisite(s): MIC 220 with C or better OR Visiting University Student",
+    "usedBy": [
+      "MIC 360",
+      "MIC 379"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "subject": "MIC",
+            "catalogNbr": "220",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "83dde3471c3c1fa24689b770e42f5fcb",
+    "text": "Prerequisite(s): Aeronautical Management Technology BS major; Pre- or corequisite(s): PHY 111 with C or better if completed; PHY 113 with C or better if completed OR PHY 121 with C or better if completed; PHY 122 with C or better if completed",
+    "usedBy": [
+      "AMT 280",
+      "AMT 287"
+    ],
+    "expected": {
+      "requires": {
+        "type": "allOf",
+        "args": [
+          {
+            "type": "program",
+            "text": "Aeronautical Management Technology BS major"
+          },
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "PHY",
+                    "catalogNbr": "111",
+                    "minGrade": "C",
+                    "timing": "concurrent"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "PHY",
+                    "catalogNbr": "113",
+                    "minGrade": "C",
+                    "timing": "concurrent"
+                  }
+                ]
+              },
+              {
+                "type": "allOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "PHY",
+                    "catalogNbr": "121",
+                    "minGrade": "C",
+                    "timing": "concurrent"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "PHY",
+                    "catalogNbr": "122",
+                    "minGrade": "C",
+                    "timing": "concurrent"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": true,
+      "ambiguityReason": "Read literally, the OR would let the PHY 121/122 path skip the major requirement; the intended reading keeps the major and offers two physics pairs."
+    }
+  },
+  {
+    "id": "c6a23dcefcb817599ef1bd0a94bcafdf",
+    "text": "Prerequisite(s): FSH 203 with C or better; Credit is allowed for only FSH 303 or FSH 394 (Fashion Illustration II) OR Visiting University Student",
+    "usedBy": [
+      "FSH 303"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "subject": "FSH",
+            "catalogNbr": "203",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "FSH 303",
+        "FSH 394"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "f3b948a43cf3a13d930a560ddb8e7e95",
+    "text": "Pre- or corequisite(s): NUR 410 and NUR 411 and NUR 412 all with C or better if completed; NUR 420 and NUR 421 and NUR 422 all with Y passing grade if completed; Corequisite(s): NUR 423",
+    "usedBy": [
+      "NUR 413"
+    ],
+    "expected": {
+      "requires": {
+        "type": "allOf",
+        "args": [
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "410",
+            "minGrade": "C",
+            "timing": "concurrent"
+          },
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "411",
+            "minGrade": "C",
+            "timing": "concurrent"
+          },
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "412",
+            "minGrade": "C",
+            "timing": "concurrent"
+          },
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "420",
+            "minGrade": "Y",
+            "timing": "concurrent"
+          },
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "421",
+            "minGrade": "Y",
+            "timing": "concurrent"
+          },
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "422",
+            "minGrade": "Y",
+            "timing": "concurrent"
+          },
+          {
+            "type": "course",
+            "subject": "NUR",
+            "catalogNbr": "423",
+            "minGrade": null,
+            "timing": "concurrent"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "fecf7de3c40b7b2a1b6c7cbaa2d30c5e",
+    "text": "Prerequisite(s): Forensic Sci (Death Investigations) BS; FOR 286 with C or better; Pre- or coreq(s): FOR 370 with C or better if completed; Credit is allowed for only FOR 491 or FOR 494 (Fund Skills in Death Investigations) OR Visiting University Student",
+    "usedBy": [
+      "FOR 491"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Forensic Sci (Death Investigations) BS"
+              },
+              {
+                "type": "course",
+                "subject": "FOR",
+                "catalogNbr": "286",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "FOR",
+                "catalogNbr": "370",
+                "minGrade": "C",
+                "timing": "concurrent"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "FOR 491",
+        "FOR 494"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "4fa27a5a800e5c593bbf04e08f4b33d5",
+    "text": "Prerequisite(s): two completions of DCE 239 with C or better; two completions of DCE 339 with C or better OR Visiting University Student",
+    "usedBy": [
+      "DCE 439"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "DCE",
+                "catalogNbr": "239",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "DCE",
+                "catalogNbr": "339",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": true,
+      "ambiguityReason": "Each course must be completed twice; the tree cannot count completions."
+    }
+  },
+  {
+    "id": "692437322e83ba1b18bbac776907f3af",
+    "text": "Pre-requisite: Freshman status",
+    "usedBy": [
+      "APA 191"
+    ],
+    "expected": {
+      "requires": {
+        "type": "program",
+        "text": "Freshman status"
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "37c787558e60a1c9095e9f82d11851c7",
+    "text": "Prerequisite(s): PSY 101 with C or better; minimum 45 hours or PSY 290 with C or better OR Visiting University Student",
+    "usedBy": [
+      "PSY 315",
+      "PSY 341",
+      "PSY 366"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "PSY",
+                "catalogNbr": "101",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "standing",
+                    "minCredits": 45,
+                    "text": "minimum 45 hours"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "PSY",
+                    "catalogNbr": "290",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "6d380e466ba43a6e340c4d1ba6244044",
+    "text": "Prerequisite(s): DCE 460 with C or better",
+    "usedBy": [
+      "DCE 461"
+    ],
+    "expected": {
+      "requires": {
+        "type": "course",
+        "subject": "DCE",
+        "catalogNbr": "460",
+        "minGrade": "C",
+        "timing": "before"
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "254c4214b4a892abdb3f820f5b01ec78",
+    "text": "Prerequisite(s): minimum 45 hours; Credit is allowed for only TEL 430 or TEL 494 (Learning Outside of School) OR Visiting University Student",
+    "usedBy": [
+      "TEL 430"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "standing",
+            "minCredits": 45,
+            "text": "minimum 45 hours"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "TEL 430",
+        "TEL 494"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "1793a5b423904e6c3f2ae6b657d9c477",
+    "text": "Prerequisite(s) with C or better: BIO 201, 353, or 360 or MIC 220",
+    "usedBy": [
+      "BIO 453"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "subject": "BIO",
+            "catalogNbr": "201",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "course",
+            "subject": "BIO",
+            "catalogNbr": "353",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "course",
+            "subject": "BIO",
+            "catalogNbr": "360",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "course",
+            "subject": "MIC",
+            "catalogNbr": "220",
+            "minGrade": "C",
+            "timing": "before"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "d2bf68b1efe9d9fcdfa5897bd10569ec",
+    "text": "Prerequisite(s): Art student; ART 272 with C or better",
+    "usedBy": [
+      "ART 372",
+      "ART 373"
+    ],
+    "expected": {
+      "requires": {
+        "type": "allOf",
+        "args": [
+          {
+            "type": "program",
+            "text": "Art student"
+          },
+          {
+            "type": "course",
+            "subject": "ART",
+            "catalogNbr": "272",
+            "minGrade": "C",
+            "timing": "before"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "7f4b7976d56eb09b1694832cd8279d25",
+    "text": "Prerequisite(s): SPA 412 or 413 with C or better OR Visiting University Student",
+    "usedBy": [
+      "SPA 418"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "SPA",
+                "catalogNbr": "412",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "SPA",
+                "catalogNbr": "413",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "3ed7b3d84844dfcd22742b5bb19253b6",
+    "text": "Prerequisite(s): BIO 182 or SEA 220; Credit is allowed for only SEA 420 or SEA 598 (Functional Ecology of Coral Reefs) OR Visiting University Student",
+    "usedBy": [
+      "SEA 420"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "BIO",
+                "catalogNbr": "182",
+                "minGrade": null,
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "SEA",
+                "catalogNbr": "220",
+                "minGrade": null,
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "SEA 420",
+        "SEA 598"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "e66bad44137c9642b430677326b7a073",
+    "text": "Prerequisite(s): minimum 45 hours; Credit is allowed for only PAF 412 or PAF 494 (Arizona Policymaking) or PAF 591 (Arizona Policymaking) OR Visiting University Student",
+    "usedBy": [
+      "PAF 412"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "standing",
+            "minCredits": 45,
+            "text": "minimum 45 hours"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "PAF 412",
+        "PAF 494",
+        "PAF 591"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "63cea0016771d155fb8dc495e9f88e4e",
+    "text": "Prerequisite(s): ENG 102, 105, or 108 with C or better; minimum 30 hours; Credit is allowed for only CEL 341 or CEL 394 (Liberalism and Conservatism in America) OR Visiting University Student",
+    "usedBy": [
+      "CEL 341"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "102",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "105",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "108",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "standing",
+                "minCredits": 30,
+                "text": "minimum 30 hours"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "CEL 341",
+        "CEL 394"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "8706c4a5c0ad8ee68bf84c5e52d2cde9",
+    "text": "Pre-requisite: ASM 345",
+    "usedBy": [
+      "ASM 456"
+    ],
+    "expected": {
+      "requires": {
+        "type": "course",
+        "subject": "ASM",
+        "catalogNbr": "345",
+        "minGrade": null,
+        "timing": "before"
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "9453b7288dab1daf1ffe58cfdf92ecd8",
+    "text": "Prerequisite(s): Recreation Therapy BS major; BIO 160 or 201 with C or better OR BIO 160 or 201 with C or better; Pre- or corequisite(s): EXW 101 or KIN 101 with C or better if completed OR Visiting University Student",
+    "usedBy": [
+      "EXW 330"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Recreation Therapy BS major"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "BIO",
+                    "catalogNbr": "160",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "BIO",
+                    "catalogNbr": "201",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "BIO",
+                    "catalogNbr": "160",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "BIO",
+                    "catalogNbr": "201",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "EXW",
+                    "catalogNbr": "101",
+                    "minGrade": "C",
+                    "timing": "concurrent"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "KIN",
+                    "catalogNbr": "101",
+                    "minGrade": "C",
+                    "timing": "concurrent"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": true,
+      "ambiguityReason": "The same BIO requirement appears on both sides of OR; probably majors need BIO only and others also need EXW/KIN 101."
+    }
+  },
+  {
+    "id": "bce9d4f754a578076c542d189e360573",
+    "text": "Prerequisite(s): minimum 45 hours; Credit is allowed for only ART 320 or ART 394 (Science and Art of Botanical Design) OR Visiting University Student",
+    "usedBy": [
+      "ART 320"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "standing",
+            "minCredits": 45,
+            "text": "minimum 45 hours"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "ART 320",
+        "ART 394"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "96b5196bf13303a9196afc354d7b5326",
+    "text": "Prerequisite(s): Journalism and Mass Communication BA or Sports Journalism BA major; JMC 201 with C or better; JMC 305 or 306 with C or better; JMC 366, 367, or 402 with C or better; minimum 2.50 GPA OR Visiting University Student",
+    "usedBy": [
+      "JMC 325"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Journalism ... or Sports Journalism BA major"
+              },
+              {
+                "type": "course",
+                "subject": "JMC",
+                "catalogNbr": "201",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "JMC",
+                    "catalogNbr": "305",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "JMC",
+                    "catalogNbr": "306",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "JMC",
+                    "catalogNbr": "366",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "JMC",
+                    "catalogNbr": "367",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "JMC",
+                    "catalogNbr": "402",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "gpa",
+                "min": 2.5
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "188b4b5065d9b4f4d05785b6a4fb27a5",
+    "text": "Prerequisite(s): CSE 310 with C or better OR Visiting University Student",
+    "usedBy": [
+      "CSE 494"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "course",
+            "subject": "CSE",
+            "catalogNbr": "310",
+            "minGrade": "C",
+            "timing": "before"
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "f0274d9e18ea6a116309dab0c48c20bf",
+    "text": "Prerequisite(s): MLFTC major, minor, concentration, or certificate student or Secondary Education major; ENG 101, 105, or 107 with C or better; minimum 39 hours; Credit is allowed for only BLE 220 or BLE 408 or ELL 515",
+    "usedBy": [
+      "BLE 408"
+    ],
+    "expected": {
+      "requires": {
+        "type": "allOf",
+        "args": [
+          {
+            "type": "program",
+            "text": "MLFTC ... or Secondary Education major"
+          },
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "101",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "105",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ENG",
+                "catalogNbr": "107",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "standing",
+            "minCredits": 39,
+            "text": "minimum 39 hours"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "BLE 220",
+        "BLE 408",
+        "ELL 515"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "e61a6f0f359c693a4f290376c25dab14",
+    "text": "Prerequisite(s): AME 230; AME 365 OR Visiting University Student",
+    "usedBy": [
+      "AME 465"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "AME",
+                "catalogNbr": "230",
+                "minGrade": null,
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "AME",
+                "catalogNbr": "365",
+                "minGrade": null,
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "ae70f36bcac9320c569beee4d42702d1",
+    "text": "Prerequisite(s): MND 101; Credit is allowed for only CHI 102 or CHI 110 or MND 102",
+    "usedBy": [
+      "MND 102"
+    ],
+    "expected": {
+      "requires": {
+        "type": "course",
+        "subject": "MND",
+        "catalogNbr": "101",
+        "minGrade": null,
+        "timing": "before"
+      },
+      "creditOnlyOne": [
+        "CHI 102",
+        "CHI 110",
+        "MND 102"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "3a49855563a0457605dee7acdb4bce53",
+    "text": "Prerequisite(s): Architectural Studies BSD, Civil Engineering BSE, Construction Engineering BSE, or Construction Management and Technology BS major; senior standing; Credit is allowed for only CON 451 or CON 551 OR Visiting University Student",
+    "usedBy": [
+      "CON 451"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Architectural Studies BSD, ... major"
+              },
+              {
+                "type": "standing",
+                "minCredits": 87,
+                "text": "senior standing"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "CON 451",
+        "CON 551"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "85f034302ec563ba336662f3b911c145",
+    "text": "Prerequisite(s): Fulton Engineering undergraduate student or Materials Science and Engineering minor; MSE 215; MSE 355; PHY 131; Credit is allowed for only MSE 450 or MSE 510 OR Visiting University Student",
+    "usedBy": [
+      "MSE 450"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Fulton Engineering undergraduate student or MSE minor"
+              },
+              {
+                "type": "course",
+                "subject": "MSE",
+                "catalogNbr": "215",
+                "minGrade": null,
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "MSE",
+                "catalogNbr": "355",
+                "minGrade": null,
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "PHY",
+                "catalogNbr": "131",
+                "minGrade": null,
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "MSE 450",
+        "MSE 510"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "e46e86232906bc7c25a55216aff2ff78",
+    "text": "Prerequisite(s): minimum 45 hours; Pre- or corequisite(s): ARC 401; Credit is allowed for only ARC 441 or ARC 515 OR Visiting University Student",
+    "usedBy": [
+      "ARC 441"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "standing",
+                "minCredits": 45,
+                "text": "minimum 45 hours"
+              },
+              {
+                "type": "course",
+                "subject": "ARC",
+                "catalogNbr": "401",
+                "minGrade": null,
+                "timing": "concurrent"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "ARC 441",
+        "ARC 515"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "aefd175e0afe7c33358b16f1163108bf",
+    "text": "Prerequisite(s): Materials Science & Engineering BSE major or minor; MSE 355 with C or better",
+    "usedBy": [
+      "MSE 421"
+    ],
+    "expected": {
+      "requires": {
+        "type": "allOf",
+        "args": [
+          {
+            "type": "program",
+            "text": "Materials Science & Engineering BSE major or minor"
+          },
+          {
+            "type": "course",
+            "subject": "MSE",
+            "catalogNbr": "355",
+            "minGrade": "C",
+            "timing": "before"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "c984be1783ccfbc550d9ee20539bb5d6",
+    "text": "Prerequisite(s): COM 225 with C or better; ENG 101, 105, or 107 with C or better; minimum 2.00 GPA OR Visiting University Student",
+    "usedBy": [
+      "COM 325"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "COM",
+                "catalogNbr": "225",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "101",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "105",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ENG",
+                    "catalogNbr": "107",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "gpa",
+                "min": 2.0
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "a658baf2219015d452221edaed806d34",
+    "text": "Prerequisite(s): minimum 35 hours; minimum 2.50 GPA; Credit is allowed for only AMS 449 or ETH 449 or WST 449 OR Visiting University Student",
+    "usedBy": [
+      "AMS 449",
+      "ETH 449",
+      "WST 449"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "standing",
+                "minCredits": 35,
+                "text": "minimum 35 hours"
+              },
+              {
+                "type": "gpa",
+                "min": 2.5
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "AMS 449",
+        "ETH 449",
+        "WST 449"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "8a7eec0bd226e742deb4a2d9c9e92701",
+    "text": "Prerequisite(s): W. P. Carey BA or BS major; MKT 300, 302, or 303 with C or better; MKT 370 or 410 with C or better; Credit is allowed for only MKT 438 or MKT 494 (Strategic Selling Using Data and Technology) OR Visiting University Student",
+    "usedBy": [
+      "MKT 438"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "W. P. Carey BA or BS major"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "MKT",
+                    "catalogNbr": "300",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "MKT",
+                    "catalogNbr": "302",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "MKT",
+                    "catalogNbr": "303",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "MKT",
+                    "catalogNbr": "370",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "MKT",
+                    "catalogNbr": "410",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [
+        "MKT 438",
+        "MKT 494"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "e49af5c73e7815f44ed0aa4ffbfbce1a",
+    "text": "Prerequisite(s): AME 230 or CSE 110 OR Visiting University Student",
+    "usedBy": [
+      "AME 220"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "AME",
+                "catalogNbr": "230",
+                "minGrade": null,
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "CSE",
+                "catalogNbr": "110",
+                "minGrade": null,
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "cf63463cbf4d85d69225d2a97fc004d7",
+    "text": "Prerequisite(s): ITA 102 or 110 with C or better; Students may not enroll in ITA 201 if credit with C or better earned in ITA 210 OR Visiting University Student",
+    "usedBy": [
+      "ITA 201"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "oneOf",
+            "args": [
+              {
+                "type": "course",
+                "subject": "ITA",
+                "catalogNbr": "102",
+                "minGrade": "C",
+                "timing": "before"
+              },
+              {
+                "type": "course",
+                "subject": "ITA",
+                "catalogNbr": "110",
+                "minGrade": "C",
+                "timing": "before"
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "c1de2d0f25284ee07da592c0b6e477a6",
+    "text": "Credit is allowed for only THE 150 or THP 194 (Understanding Acting)",
+    "usedBy": [
+      "THE 150"
+    ],
+    "expected": {
+      "requires": null,
+      "creditOnlyOne": [
+        "THE 150",
+        "THP 194"
+      ],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  },
+  {
+    "id": "cb52fcd7ed05f8ee805f49ff94469d83",
+    "text": "Prerequisite(s) with C or better: Business Entrepreneurship BS or Management BS major; ACC 241, 242, or 271; ECN 221, ECN 231, or STP 226; MAT 211, 266, or 271; MGT 300 or 303; PSY 101, PSY 304, or SOC 101 OR Visiting University Student",
+    "usedBy": [
+      "MGT 320"
+    ],
+    "expected": {
+      "requires": {
+        "type": "oneOf",
+        "args": [
+          {
+            "type": "allOf",
+            "args": [
+              {
+                "type": "program",
+                "text": "Business Entrepreneurship BS or Management BS major"
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "ACC",
+                    "catalogNbr": "241",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ACC",
+                    "catalogNbr": "242",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ACC",
+                    "catalogNbr": "271",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "ECN",
+                    "catalogNbr": "221",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "ECN",
+                    "catalogNbr": "231",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "STP",
+                    "catalogNbr": "226",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "MAT",
+                    "catalogNbr": "211",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "MAT",
+                    "catalogNbr": "266",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "MAT",
+                    "catalogNbr": "271",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "MGT",
+                    "catalogNbr": "300",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "MGT",
+                    "catalogNbr": "303",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              },
+              {
+                "type": "oneOf",
+                "args": [
+                  {
+                    "type": "course",
+                    "subject": "PSY",
+                    "catalogNbr": "101",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "PSY",
+                    "catalogNbr": "304",
+                    "minGrade": "C",
+                    "timing": "before"
+                  },
+                  {
+                    "type": "course",
+                    "subject": "SOC",
+                    "catalogNbr": "101",
+                    "minGrade": "C",
+                    "timing": "before"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "program",
+            "text": "Visiting University Student"
+          }
+        ]
+      },
+      "creditOnlyOne": [],
+      "ambiguous": false,
+      "ambiguityReason": null
+    }
+  }
+]

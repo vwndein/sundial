@@ -99,6 +99,40 @@ caps on some electives (`limits`), a NOT FROM list for technical electives (`cou
 "8 credits from one lab area + 3 from another" (`courseList.minFromOneArea`). University-wide checks
 (120 total, 45 upper division, 30 at ASU, 64 max from two-year schools, 2.0 GPA) are in `university.ts`.
 
+## 015. Prerequisites: one LLM call per distinct string, checked by schema and by an eval set
+
+12,711 courses share 4,025 distinct undergraduate prerequisite strings, so each string is parsed once and
+cached by a hash of its text (`PrereqParse`, keyed by `reqHash`). Claude Haiku answers by calling one forced
+tool whose input is a flat node list with child ids, not a nested tree: no recursive schema, and `fromFlat`
+rebuilds the tree and Zod checks it. Answers that fail the schema are stored as `invalid`, never as data.
+Before the full run, the prompt must score at least 90% exact on ~70 hand-labelled strings
+(`npm run prereq:eval`). The full run uses the Batch API (half price). A prompt change bumps
+`PROMPT_VERSION`, which makes older rows stale.
+
+## 016. Loose text: the advisor's reading, flagged
+
+ASU writes prerequisites by hand. CSE 240's text, read literally, would require GIS 222 of every student.
+The parser takes the reading an advisor would use and sets `ambiguous` with a reason; the planner shows
+those courses with "check with your advisor" instead of trusting the tree blindly.
+
+## 017. Check every answer against the text, retry once, then send it to review
+
+First eval (prompt p2, Claude Haiku, Dec 15): 72.8% exact, course recall 94.8%, 2 of 81 answers unreadable.
+Most misses were visible from the text alone: a dropped last item ("ENG 101, 105, or 107" -> 101, 105),
+a dropped "OR Visiting University Student", a "Credit is allowed" clause kept as a requirement.
+`checkParse` extracts every course the text names (expanding "ENG 101, 105, or 107", skipping old numbers
+in parentheses, "200-level" and exclusion sentences) and requires each one in the tree or in
+`creditOnlyOne`. A failing answer is sent once more with the list of problems; if it fails again it is
+stored as `review`, which the planner shows as "check with your advisor". The check accepts all 81
+hand-labelled answers, so it never rejects a correct parse. p3 also switched the tool answer from a flat
+node list to a nested tree (the flat list caused both unreadable answers).
+
+## 018. Hand labels beat model answers
+
+Prompt p3 scored 93.8% exact on the eval set (course recall and precision 100%, 1 retry). Of the 5 misses,
+3 are the strings labelled ambiguous and 1 is CSE 240, which the model groups wrongly. `prereq:batch --submit`
+first stores the 81 hand-labelled answers as `model = "hand"`, so those strings never use a model answer.
+
 ## Data traps found so far
 
 | Trap | Example | Handling |
