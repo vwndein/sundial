@@ -1,0 +1,14 @@
+# Local Postgres for development. Production uses a hosted free tier (Neon or Supabase).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: sundial
+      POSTGRES_PASSWORD: sundial
+      POSTGRES_DB: sundial
+    ports:
+      - "5433:5432"
+    volumes:
+      - sundial-db:/var/lib/postgresql/data
+volumes:
+  sundial-db:

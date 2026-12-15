@@ -1,0 +1,27 @@
+# Nightly ingestion. Turn on the schedule only after `npm run ingest` works on your machine.
+name: Ingest ASU catalog
+on:
+  workflow_dispatch:
+    inputs:
+      term:
+        description: "Term code (2271 = Spring 2027)"
+        default: "2271"
+  # schedule:
+  #   - cron: "17 10 * * *" # 03:17 Phoenix time
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma migrate deploy
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - run: npm run ingest -- --term "${{ inputs.term || '2271' }}"
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

@@ -1,0 +1,40 @@
+// Step 1 only needs raw snapshots and courses. Offerings, requirement trees, users and plans
+// arrive in later steps.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model RawSnapshot {
+  id        Int      @id @default(autoincrement())
+  source    String // terms | subjects | courses | classes | checksheet
+  paramsKey String // hash of the request params, see src/lib/db/snapshots.ts
+  params    Json
+  payload   Json
+  fetchedAt DateTime @default(now())
+
+  @@index([source, paramsKey, fetchedAt])
+}
+
+model Course {
+  // Keyed by subject + number, not crseId: cross-listed courses share one crseId across
+  // several subjects, and keying by crseId overwrote 124 of 14,961 rows (Dec 14, 2026).
+  subject    String
+  catalogNbr String
+  crseId     String // ASU course id, e.g. "104186" for CSE 240; shared by cross-listed courses
+  title      String
+  unitsMin   Float?
+  unitsMax   Float?
+  repeatable Boolean  @default(false)
+  gsGold     String[]
+  enrollReq  String? // raw prerequisite text; parsed into a tree in Step 4
+  updatedAt  DateTime @updatedAt
+
+  @@id([subject, catalogNbr])
+  @@index([crseId])
+}
