@@ -9,6 +9,7 @@ import type { Attempt, StudentRecord } from "../planner/model";
 import { buildPlan, compareGraduation, type Plan, type PlanOptions } from "../planner/plan";
 import { getRequirements } from "../requirements/getRequirements";
 import { getCatalog } from "./catalog";
+import type { CampusId } from "@/lib/offerings/campus";
 import { db } from "./db";
 import { programWordsFor, titleFromSlug } from "./programs";
 
@@ -52,9 +53,10 @@ export async function runPlan(input: {
   plan: string;
   year: number;
   attempts: Attempt[];
+  campus?: CampusId;
   options: Omit<PlanOptions, "startTerm"> & { startTerm?: string };
 }): Promise<PlanResponse> {
-  const [reqs, baseCatalog] = await Promise.all([requirementsFor(input.plan, input.year), getCatalog(db)]);
+  const [reqs, baseCatalog] = await Promise.all([requirementsFor(input.plan, input.year), getCatalog(db, input.campus ?? "ALL")]);
   const program = await db.program.findUnique({ where: { plan: reqs.plan } });
   const title = reqs.sheet.title ?? (program ? titleFromSlug(program.slug) : reqs.plan);
   const student: StudentRecord = { attempts: input.attempts, programWords: programWordsFor(title, reqs.college) };

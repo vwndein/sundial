@@ -149,6 +149,7 @@ export function buildPlan(audit: Audit, catalog: Catalog, student: StudentRecord
     }
     if (c && c.prereqStatus !== "ok") it.flags.push("Prerequisite text not fully understood: check with your advisor.");
     if (c?.prereq?.ambiguous) it.flags.push("Prerequisite wording is ambiguous: open the course for details.");
+    if (c?.elsewhere) it.flags.push("Not seen on your campus (or iCourse) in recent terms; offered at other campuses.");
     items.set(code, it);
     return it;
   };

@@ -60,6 +60,7 @@ export function useCloudSync(opts: { signedIn: boolean; plan: string; year: numb
 
   useEffect(() => {
     if (!signedIn || !ready.current) return;
+    if (isEmpty(saved) && lastSent.current === null) return; // nothing in the account and nothing to add
     const t = setTimeout(() => put(saved), 1000);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -68,9 +69,8 @@ export function useCloudSync(opts: { signedIn: boolean; plan: string; year: numb
   async function removeFromAccount() {
     const res = await fetch(url, { method: "DELETE" });
     if (res.ok) {
-      lastSent.current = null;
-      ready.current = false;
-      setStatus("off");
+      lastSent.current = null; // the next real change creates it again
+      setStatus("saved");
     }
     return res.ok;
   }

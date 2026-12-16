@@ -3,7 +3,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { runPlan } from "@/lib/server/planService";
-import { attempt, planKey, planOptions } from "@/lib/server/schemas";
+import { attempt, campus, planKey, planOptions } from "@/lib/server/schemas";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +11,7 @@ const body = z.object({
   plan: planKey.shape.plan,
   year: z.number().int().min(2020).max(2030),
   attempts: z.array(attempt).max(120),
+  campus: campus.optional(),
   options: planOptions.default({}),
 });
 

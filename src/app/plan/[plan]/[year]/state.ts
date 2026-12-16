@@ -13,9 +13,9 @@ export type WhatIf = {
 };
 // pins: courses the student moved to a term on the Roadmap (part of their plan, not a what-if).
 // savedAt: when the student last changed anything, to tell which copy is newer (this browser or the account).
-export type Saved = { attempts: Attempt[]; prefer: Record<string, string[]>; avoid: string[]; pins: Record<string, string>; whatIf: WhatIf; savedAt?: string };
+export type Saved = { attempts: Attempt[]; prefer: Record<string, string[]>; avoid: string[]; pins: Record<string, string>; whatIf: WhatIf; campus?: string; savedAt?: string };
 
-const EMPTY: Saved = { attempts: [], prefer: {}, avoid: [], pins: {}, whatIf: {} };
+export const EMPTY: Saved = { attempts: [], prefer: {}, avoid: [], pins: {}, whatIf: {} };
 
 // Settings saved by an older version may break newer rules (the slider used to go to 21; now 19).
 export function migrate(s: Saved): Saved {

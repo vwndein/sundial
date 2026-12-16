@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 type Program = { plan: string; title: string; verifiedYears: number[] };
 const YEARS = [2026, 2025, 2024];
 
-export default function MajorPicker() {
+export default function MajorPicker({ defaultYear = 2025 }: { defaultYear?: number }) {
   const router = useRouter();
   const [programs, setPrograms] = useState<Program[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [plan, setPlan] = useState<string | null>(null);
-  const [year, setYear] = useState(2025);
+  const [year, setYear] = useState(YEARS.includes(defaultYear) ? defaultYear : 2025);
 
   useEffect(() => {
     fetch("/api/programs")

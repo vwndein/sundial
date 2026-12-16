@@ -1,5 +1,8 @@
 // Request shapes shared by /api/plan and /api/saved. Limits keep one student's data small (well under 100 KB).
 import { z } from "zod";
+import { CAMPUS_IDS } from "../offerings/campus";
+
+export const campus = z.enum(CAMPUS_IDS);
 
 export const code = z.string().regex(/^[A-Z]{2,4} \d{3}[A-Z]?(-[A-Z]+)?$/);
 export const term = z.string().regex(/^2\d\d[147]$/);
@@ -38,8 +41,14 @@ export const saved = z.object({
   avoid,
   pins,
   whatIf,
+  campus: campus.optional(), // used when not signed in; signed in, the campus comes from the profile
   savedAt: z.string().datetime().optional(),
 });
 export type SavedData = z.infer<typeof saved>;
 
 export const planKey = z.object({ plan: z.string().regex(/^[A-Z0-9]{4,12}$/), year: z.coerce.number().int().min(2020).max(2030) });
+
+export const profilePatch = z.object({
+  campus: campus.nullable().optional(),
+  catalogYear: z.number().int().min(2020).max(2030).nullable().optional(),
+});

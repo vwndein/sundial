@@ -4,9 +4,11 @@ import type { PrismaClient } from "@prisma/client";
 import type { OfferingPattern, Pattern } from "../offerings/inferPattern";
 import type { Catalog } from "../planner/model";
 import { prereqParseSchema, reqHash } from "../prereqs/schema";
+import type { CampusId } from "../offerings/campus";
 
 type ParseRow = { hash: string; status: string; result: unknown };
 type PatternRow = {
+  campus: string;
   subject: string;
   catalogNbr: string;
   pattern: string;
@@ -22,29 +24,35 @@ type PatternRow = {
 };
 type CourseRow = { subject: string; catalogNbr: string; title: string; unitsMin: number | null; gsGold: string[]; enrollReq: string | null };
 
-export async function loadCatalog(db: PrismaClient): Promise<Catalog> {
+// campus: the student's campus. A course never seen there falls back to the all-campus pattern, marked `elsewhere`.
+export async function loadCatalog(db: PrismaClient, campus: CampusId = "ALL"): Promise<Catalog> {
   const [courses, parses, patterns] = (await Promise.all([
     db.course.findMany({ select: { subject: true, catalogNbr: true, title: true, unitsMin: true, gsGold: true, enrollReq: true } }),
     db.prereqParse.findMany({ select: { hash: true, status: true, result: true } }),
-    db.offeringPattern.findMany(),
+    db.offeringPattern.findMany({ where: { campus: { in: [...new Set(["ALL", campus])] } } }),
   ])) as [CourseRow[], ParseRow[], PatternRow[]];
   const parseBy = new Map<string, ParseRow>(parses.map((p) => [p.hash, p]));
-  const patternBy = new Map<string, OfferingPattern>(
-    patterns.map((p) => [
-      `${p.subject} ${p.catalogNbr}`,
-      {
-        pattern: p.pattern as Pattern,
-        summer: p.summer,
-        counts: {
-          fall: { offered: p.fallOffered, observed: p.fallObserved },
-          spring: { offered: p.springOffered, observed: p.springObserved },
-          summer: { offered: p.summerOffered, observed: p.summerObserved },
-        },
-        lastOffered: p.lastOffered,
-        confidence: p.confidence as "high" | "low",
-      },
-    ]),
-  );
+  const toPattern = (p: PatternRow): OfferingPattern => ({
+    pattern: p.pattern as Pattern,
+    summer: p.summer,
+    counts: {
+      fall: { offered: p.fallOffered, observed: p.fallObserved },
+      spring: { offered: p.springOffered, observed: p.springObserved },
+      summer: { offered: p.summerOffered, observed: p.summerObserved },
+    },
+    lastOffered: p.lastOffered,
+    confidence: p.confidence as "high" | "low",
+  });
+  const all = new Map<string, OfferingPattern>();
+  const here = new Map<string, OfferingPattern>();
+  for (const p of patterns) (p.campus === "ALL" ? all : here).set(`${p.subject} ${p.catalogNbr}`, toPattern(p));
+  const pick = (code: string): { offering: OfferingPattern | null; elsewhere?: boolean } => {
+    if (campus === "ALL") return { offering: all.get(code) ?? null };
+    const h = here.get(code);
+    if (h && h.pattern !== "not-offered") return { offering: h };
+    const a = all.get(code);
+    return a && a.pattern !== "not-offered" ? { offering: a, elsewhere: true } : { offering: h ?? a ?? null };
+  };
   const catalog: Catalog = new Map();
   for (const c of courses) {
     const code = `${c.subject} ${c.catalogNbr}`;
@@ -57,19 +65,20 @@ export async function loadCatalog(db: PrismaClient): Promise<Catalog> {
       gsGold: c.gsGold,
       prereq: parsed?.success ? parsed.data : null,
       prereqStatus: !c.enrollReq ? "ok" : p?.status === "ok" ? "ok" : p ? "review" : "missing",
-      offering: patternBy.get(code) ?? null,
+      ...pick(code),
     });
   }
   return catalog;
 }
 
-let cached: { at: number; catalog: Promise<Catalog> } | null = null;
+const cache = new Map<CampusId, { at: number; catalog: Promise<Catalog> }>();
 const TTL_MS = 60 * 60 * 1000;
 
-export function getCatalog(db: PrismaClient): Promise<Catalog> {
-  if (!cached || Date.now() - cached.at > TTL_MS) {
-    cached = { at: Date.now(), catalog: loadCatalog(db) };
-    cached.catalog.catch(() => (cached = null)); // a failed load is retried on the next request
-  }
-  return cached.catalog;
+export function getCatalog(db: PrismaClient, campus: CampusId = "ALL"): Promise<Catalog> {
+  const hit = cache.get(campus);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.catalog;
+  const entry = { at: Date.now(), catalog: loadCatalog(db, campus) };
+  cache.set(campus, entry);
+  entry.catalog.catch(() => cache.delete(campus)); // a failed load is retried on the next request
+  return entry.catalog;
 }

@@ -195,6 +195,16 @@ and a failed save leaves the browser copy untouched. The OAuth access tokens are
 database: Sundial never calls GitHub or Google for the student. The student can delete one plan or the whole account
 (`DELETE /api/account`, cascades). Sessions live in the database (no JWT), so signing out on the server ends them.
 
+## 026. Welcome page, profile, campus; no ASU logo
+
+The site opens on a welcome page: sign up or sign in with Google, or continue without an account. Choosing a
+major moved to `/start`. Signed in, the avatar opens a menu (profile, another major, sign out); the profile holds
+the campus and the default catalog year, lists saved roadmaps (open, move to another catalog year, delete) and can
+delete the account. Offering patterns are now computed per campus (`OfferingPattern.campus`: ALL, TEMPE, POLY, WEST,
+DTPHX), counting that campus plus iCourse; a course never seen on the student's campus falls back to the all-campus
+pattern with a note, so it is still planned. Sundial does not show the ASU logo: it is ASU's trademark and the site
+is unofficial; the welcome page says "for Arizona State University students · unofficial" in plain text instead.
+
 ## Data traps found so far
 
 | Trap | Example | Handling |

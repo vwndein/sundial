@@ -37,3 +37,10 @@ export async function currentUserId(): Promise<string | null> {
     return null;
   }
 }
+
+// The signed-in user with their profile fields, or null.
+export async function currentUser() {
+  const id = await currentUserId();
+  if (!id) return null;
+  return db.user.findUnique({ where: { id }, select: { id: true, name: true, email: true, image: true, campus: true, catalogYear: true } });
+}

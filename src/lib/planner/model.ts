@@ -13,6 +13,8 @@ export type CatalogCourse = {
   prereq: PrereqParse | null; // null: no requirement text
   prereqStatus: "ok" | "review" | "missing"; // review/missing: shown as "check with your advisor"
   offering: OfferingPattern | null; // null: subject never fetched; treated as "any regular term"
+  // true: not seen on the student's campus (or iCourse) in the observed terms, so `offering` is the all-campus pattern.
+  elsewhere?: boolean;
 };
 
 export type Catalog = Map<CourseCode, CatalogCourse>;

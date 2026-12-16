@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import AuthButton from "./AuthButton";
+import UserMenu from "./UserMenu";
+import Logo from "./Logo";
 import "./globals.css";
 
 export const metadata = {
   title: "Sundial",
-  description: "Plan which courses to take, term by term, until you graduate. Unofficial tool for ASU students.",
+  description:
+    "Plan which courses to take, term by term, until you graduate. Unofficial tool for ASU students.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -14,14 +16,27 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <header className="topbar">
           <Link href="/" className="brand">
-            <span className="brand-dot" aria-hidden /> Sundial
+            <Logo size={30} /> Sundial
           </Link>
-          <div className="row">
-            <span className="disclaimer">Unofficial. Not affiliated with ASU. Confirm your plan with your advisor.</span>
-            <AuthButton />
+          <div className="row" style={{ gap: 16 }}>
+            <span className="disclaimer">
+              Unofficial · not affiliated with ASU · confirm your plan with your
+              advisor
+            </span>
+            <UserMenu />
           </div>
         </header>
         {children}
+        <footer className="site-footer small-text muted">
+          <p>
+            Built from ASU’s public catalog, class schedules and degree
+            checksheets. Section times and seats stay in ASU’s Schedule Planner.
+          </p>
+          <p>
+            © {new Date().getFullYear()} Van Den Pham · Questions?{" "}
+            <a href="mailto:vpham128@asu.edu">vpham128@asu.edu</a>
+          </p>
+        </footer>
       </body>
     </html>
   );

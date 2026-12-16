@@ -69,7 +69,9 @@ model ClassIngest {
 }
 
 // When a course is usually offered, inferred from the observed terms (campus sections only).
+// One row per campus: "ALL" counts every campus; "TEMPE", "POLY", ... count that campus plus iCourse.
 model OfferingPattern {
+  campus         String   @default("ALL")
   subject        String
   catalogNbr     String
   pattern        String // fall-and-spring | fall-only | spring-only | irregular | summer-only | not-offered
@@ -84,7 +86,7 @@ model OfferingPattern {
   confidence     String // high | low
   updatedAt      DateTime @updatedAt
 
-  @@id([subject, catalogNbr])
+  @@id([campus, subject, catalogNbr])
 }
 
 // ---------- Step 3: majors and their requirement trees ----------
@@ -155,6 +157,8 @@ model User {
   accounts      Account[]
   sessions      Session[]
   plans         SavedPlan[]
+  campus        String? // TEMPE, POLY, WEST, DTPHX; null = any campus
+  catalogYear   Int? // default for new plans
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt
 }

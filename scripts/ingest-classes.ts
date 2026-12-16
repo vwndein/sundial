@@ -8,7 +8,7 @@ import { PrismaClient } from "@prisma/client";
 import { AsuClient } from "../src/lib/asu/client";
 import { fetchAllClasses, PaginationError } from "../src/lib/asu/classes";
 import { PrismaSnapshotStore } from "../src/lib/db/prismaSnapshots";
-import { buildPatterns } from "../src/lib/offerings/buildPatterns";
+import { recomputePatterns } from "../src/lib/offerings/recompute";
 
 const { values } = parseArgs({
   options: {
@@ -74,7 +74,7 @@ async function main() {
     }
   }
 
-  const patterns = await recomputePatterns();
+  const patterns = await recomputePatterns(db);
   console.log(
     JSON.stringify(
       { terms, subjects: subjects.length, fetched, skipped, sections, failures, patterns, requests: client.requestCount, seconds: Math.round((Date.now() - started) / 1000) },
@@ -83,38 +83,6 @@ async function main() {
     ),
   );
   if (failures.length > 0) process.exitCode = 1;
-}
-
-// Recompute OfferingPattern for every course from all terms fetched so far.
-// Only campus-available sections count: active, and not ASU Online (iCourse counts).
-async function recomputePatterns(): Promise<Record<string, number>> {
-  const ingests = await db.classIngest.findMany({ select: { subject: true, term: true } });
-  const offerings = await db.offering.findMany({
-    where: { status: "A", asuOnlineOnly: false },
-    distinct: ["subject", "catalogNbr", "term"],
-    select: { subject: true, catalogNbr: true, term: true },
-  });
-  const courses = await db.course.findMany({ select: { subject: true, catalogNbr: true } });
-  const data = buildPatterns(courses, offerings, ingests).map((p) => ({
-    subject: p.subject,
-    catalogNbr: p.catalogNbr,
-    pattern: p.pattern,
-    summer: p.summer,
-    fallOffered: p.counts.fall.offered,
-    fallObserved: p.counts.fall.observed,
-    springOffered: p.counts.spring.offered,
-    springObserved: p.counts.spring.observed,
-    summerOffered: p.counts.summer.offered,
-    summerObserved: p.counts.summer.observed,
-    lastOffered: p.lastOffered,
-    confidence: p.confidence,
-  }));
-  await db.offeringPattern.deleteMany({});
-  for (let i = 0; i < data.length; i += 1000) await db.offeringPattern.createMany({ data: data.slice(i, i + 1000) });
-
-  const dist: Record<string, number> = {};
-  for (const d of data) dist[d.pattern] = (dist[d.pattern] ?? 0) + 1;
-  return dist;
 }
 
 main()

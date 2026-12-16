@@ -3,7 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { PlanResponse } from "@/lib/server/planService";
 import { termLabel } from "@/lib/planner/terms";
-import { useSaved } from "./state";
+import { EMPTY, useSaved } from "./state";
+import { CAMPUSES } from "@/lib/offerings/campus";
 import { useCloudSync, type SyncStatus } from "./sync";
 import ProgressTab from "./ProgressTab";
 import RoadmapTab from "./RoadmapTab";
@@ -20,9 +21,20 @@ const SYNC_LABEL: Record<SyncStatus, string> = {
   error: "Could not reach your account; kept in this browser",
 };
 
-export default function PlannerApp({ plan, year, signedIn, canSignIn }: { plan: string; year: number; signedIn: boolean; canSignIn: boolean }) {
+type Props = { plan: string; year: number; signedIn: boolean; canSignIn: boolean; profileCampus: string | null };
+
+export default function PlannerApp({ plan, year, signedIn, canSignIn, profileCampus }: Props) {
   const [saved, update, loaded, resetSettings, load] = useSaved(`sundial:v1:${plan}:${year}`);
   const sync = useCloudSync({ signedIn, plan, year, saved, loaded, load });
+  // Campus: from the profile when signed in (one setting for every roadmap), else kept with this roadmap.
+  const [accountCampus, setAccountCampus] = useState(profileCampus ?? "ALL");
+  const campus = signedIn ? accountCampus : saved.campus ?? "ALL";
+  const setCampus = (c: string) => {
+    if (signedIn) {
+      setAccountCampus(c);
+      fetch("/api/profile", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ campus: c === "ALL" ? null : c }) });
+    } else update((s) => ({ ...s, campus: c }));
+  };
   const [data, setData] = useState<PlanResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -41,6 +53,7 @@ export default function PlannerApp({ plan, year, signedIn, canSignIn }: { plan: 
           plan,
           year,
           attempts: saved.attempts,
+          campus,
           options: { ...saved.whatIf, prefer: saved.prefer, avoid: saved.avoid, pin: saved.pins },
         }),
       });
@@ -57,7 +70,7 @@ export default function PlannerApp({ plan, year, signedIn, canSignIn }: { plan: 
     } finally {
       if (my === seq.current) setBusy(false);
     }
-  }, [plan, year, saved]);
+  }, [plan, year, saved, campus]);
 
   // Recompute 400 ms after the last change.
   useEffect(() => {
@@ -77,6 +90,12 @@ export default function PlannerApp({ plan, year, signedIn, canSignIn }: { plan: 
           <div className="row small-text muted">
             <span>Catalog {year}–{String(year + 1).slice(2)}</span>
             {data && <span className={`pill ${data.program.source === "verified" ? "verified" : "beta"}`}>{data.program.source === "verified" ? "Verified against DARS" : "Beta"}</span>}
+            <label className="row" style={{ gap: 4 }}>
+              <span>Campus</span>
+              <select className="small-text" value={campus} onChange={(e) => setCampus(e.target.value)} aria-label="Campus" title={signedIn ? "Saved to your profile" : undefined}>
+                {CAMPUSES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+              </select>
+            </label>
             {busy && <span>Updating…</span>}
             <span title={signedIn ? undefined : canSignIn ? "Sign in (top right) to keep this plan on other devices." : undefined}>
               {SYNC_LABEL[sync.status]}
@@ -85,7 +104,7 @@ export default function PlannerApp({ plan, year, signedIn, canSignIn }: { plan: 
               <button
                 className="ghost small-text"
                 onClick={async () => {
-                  if (confirm("Delete this plan from your account? It stays in this browser.")) await sync.removeFromAccount();
+                  if (confirm("Delete this roadmap from your account and this browser?") && (await sync.removeFromAccount())) load(EMPTY);
                 }}
               >
                 Delete from account

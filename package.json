@@ -22,7 +22,8 @@
     "prereq:eval": "tsx --env-file=.env scripts/prereq-eval.ts",
     "prereq:batch": "tsx --env-file=.env scripts/prereq-batch.ts",
     "prereq:recheck": "tsx --env-file=.env scripts/prereq-recheck.ts",
-    "plan": "tsx --env-file=.env scripts/plan.ts"
+    "plan": "tsx --env-file=.env scripts/plan.ts",
+    "patterns": "tsx --env-file=.env scripts/patterns.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",
