@@ -15,8 +15,19 @@ const body = z.object({
   options: planOptions.default({}),
 });
 
+// A real request is a few KB. The cap also keeps oversized input away from the validator.
+const MAX_BYTES = 100_000;
+
 export async function POST(req: Request) {
-  const parsed = body.safeParse(await req.json().catch(() => null));
+  const text = await req.text();
+  if (text.length > MAX_BYTES) return NextResponse.json({ error: "Request too large" }, { status: 413 });
+  let json: unknown = null;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    /* reported as invalid below */
+  }
+  const parsed = body.safeParse(json);
   if (!parsed.success) return NextResponse.json({ error: "Invalid request", issues: parsed.error.issues.slice(0, 5) }, { status: 400 });
   try {
     return NextResponse.json(await runPlan(parsed.data));

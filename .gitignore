@@ -5,3 +5,5 @@ node_modules
 data/prereq/strings.json
 data/prereq/eval-last.json
 data/student.json
+.env*
+!.env.example

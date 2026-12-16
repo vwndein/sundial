@@ -205,6 +205,17 @@ DTPHX), counting that campus plus iCourse; a course never seen on the student's 
 pattern with a note, so it is still planned. Sundial does not show the ASU logo: it is ASU's trademark and the site
 is unofficial; the welcome page says "for Arizona State University students · unofficial" in plain text instead.
 
+## 027. Deploy on free tiers; raw snapshots stay local; audit findings triaged
+
+Vercel Hobby (web) and Neon Free (Postgres, 1 GB per project). The local database is 369 MB, of which 326 MB is
+`RawSnapshot` (ASU responses kept for re-parsing); the web never reads it, so only the tables the app uses are copied
+to Neon (~36 MB). Prisma uses Neon's pooled URL at runtime and the direct URL for migrations (`DIRECT_URL`).
+`npm audit` (Dec 15) lists 14 findings. All fixes are major upgrades (Next 16, Prisma 7, Zod 4, Vitest 5). Vitest and
+the Prisma CLI never run in production; PostCSS runs at build time on our own CSS; cheerio parses ASU pages, not user
+input. The one that touches user input is Zod (memory exhaustion on oversized input), so every API route now caps
+the request body (100 KB for a plan, 2 KB for a profile change) before validating. The major upgrades are a separate
+task after launch.
+
 ## Data traps found so far
 
 | Trap | Example | Handling |
