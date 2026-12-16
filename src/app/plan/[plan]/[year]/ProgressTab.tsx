@@ -2,6 +2,7 @@
 import type { PlanResponse, SlotView } from "@/lib/server/planService";
 import type { Attempt } from "@/lib/planner/model";
 import CourseSearch from "./CourseSearch";
+import BucketPick, { type PickMode } from "./BucketPick";
 import { upsertAttempt, type Saved } from "./state";
 
 const GRADES = ["", "A+", "A", "A-", "B+", "B", "B-", "C+", "C", "D", "E", "Y", "W"];
@@ -26,6 +27,17 @@ export default function ProgressTab({ data, saved, update, onOpen }: Props) {
     update((s) => ({ ...s, attempts: upsertAttempt(s.attempts, { code, status, grade: s.attempts.find((a) => a.code === code)?.grade ?? null, gs }) }));
   const setAt = (i: number, patch: Partial<Attempt>) =>
     update((s) => ({ ...s, attempts: s.attempts.map((a, j) => (j === i ? { ...a, ...patch, status: patch.grade === "E" || patch.grade === "W" ? "failed" : patch.status ?? a.status } : a)) }));
+  const plan = (slotId: string, code: string) =>
+    update((st) => ({ ...st, prefer: { ...st.prefer, [slotId]: [...new Set([...(st.prefer[slotId] ?? []), code])] } }));
+  const unplan = (slotId: string, code: string) =>
+    update((st) => {
+      const left = (st.prefer[slotId] ?? []).filter((c) => c !== code);
+      const prefer = { ...st.prefer };
+      if (left.length) prefer[slotId] = left;
+      else delete prefer[slotId];
+      return { ...st, prefer };
+    });
+  const pickFor = (slotId: string) => (code: string, mode: PickMode) => (mode === "plan" ? plan(slotId, code) : add(code, mode));
   const remove = (i: number) => update((s) => ({ ...s, attempts: s.attempts.filter((_, j) => j !== i) }));
 
   const groups = new Map<string, SlotView[]>();
@@ -81,8 +93,8 @@ export default function ProgressTab({ data, saved, update, onOpen }: Props) {
                       <button className="small" onClick={() => add(c, "inProgress")}>Taking now</button>
                     </div>
                   ))}
-                  {s.status === "open" && s.kind === "bucket" && s.filter && s.options.length === 0 && (
-                    <CourseSearch filter={s.filter} placeholder={`Mark a ${s.filter.gs ?? s.label} course as done…`} onPick={(c) => add(c, "passed")} />
+                  {s.status === "open" && s.kind === "bucket" && (s.options.length > 0 || s.filter) && (
+                    <BucketPick slot={s} planned={saved.prefer[s.id] ?? []} onPick={pickFor(s.id)} onUnplan={(c) => unplan(s.id, c)} />
                   )}
                   {s.status === "open" && s.set === "gs" && s.filter?.gs && (
                     <details className="small-text">
@@ -91,12 +103,6 @@ export default function ProgressTab({ data, saved, update, onOpen }: Props) {
                         <CourseSearch placeholder={`Any course, counted as ${s.filter.gs}…`} onPick={(c) => add(c, "passed", [s.filter!.gs!])} />
                       </div>
                     </details>
-                  )}
-                  {s.status === "open" && s.kind === "bucket" && s.options.length > 0 && (
-                    <select className="small-text" value="" onChange={(e) => e.target.value && add(e.target.value, "passed")} aria-label={`Mark a course done for ${s.label}`}>
-                      <option value="">Mark a course from this list as done…</option>
-                      {s.options.filter((o) => !s.used.includes(o)).map((o) => <option key={o} value={o}>{o}</option>)}
-                    </select>
                   )}
                   {s.notes.map((n, i) => <div key={i} className="small-text muted">{n}</div>)}
                 </div>

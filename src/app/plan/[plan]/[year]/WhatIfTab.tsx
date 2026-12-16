@@ -8,7 +8,11 @@ type Props = { data: PlanResponse; saved: Saved; update: (f: (s: Saved) => Saved
 export default function WhatIfTab({ data, saved, update }: Props) {
   const w = saved.whatIf;
   const set = (patch: Partial<Saved["whatIf"]>) => update((s) => ({ ...s, whatIf: { ...s.whatIf, ...patch } }));
-  const planned = data.plan.terms.flatMap((t) => t.courses).filter((c) => c.kind !== "elective");
+  // Real courses only: "choose a course" slots (codes like "major:18#1") cannot be delayed by name.
+  const planned = data.plan.terms
+    .flatMap((t) => t.courses)
+    .filter((c) => c.kind !== "elective" && /^[A-Z]{2,4} \d{3}/.test(c.code))
+    .sort((a, b) => a.code.localeCompare(b.code));
   const terms = data.plan.terms.map((t) => ({ term: t.term, label: t.label }));
   const [delayCode, setDelayCode] = useState("");
   const [delayTerm, setDelayTerm] = useState("");
@@ -68,7 +72,7 @@ export default function WhatIfTab({ data, saved, update }: Props) {
         <div className="row">
           <select value={delayCode} onChange={(e) => setDelayCode(e.target.value)} aria-label="Course to delay">
             <option value="">Course…</option>
-            {planned.map((c) => <option key={c.code} value={c.code}>{c.code}</option>)}
+            {planned.map((c) => <option key={c.code} value={c.code}>{c.code} · {c.title}</option>)}
           </select>
           <span className="muted">not before</span>
           <select value={delayTerm} onChange={(e) => setDelayTerm(e.target.value)} aria-label="Earliest term">

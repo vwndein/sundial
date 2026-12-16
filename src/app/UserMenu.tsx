@@ -4,6 +4,7 @@ import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
 import { auth, providerIds, signIn, signOut } from "@/auth";
 import Avatar from "./Avatar";
+import MenuDetails from "./MenuDetails";
 
 export default async function UserMenu() {
   if (!providerIds.length) return null;
@@ -21,7 +22,7 @@ export default async function UserMenu() {
       </form>
     );
   return (
-    <details className="user-menu">
+    <MenuDetails className="user-menu">
       <summary aria-label="Your account">
         <Avatar name={user.name ?? user.email} image={user.image} size={32} />
       </summary>
@@ -36,6 +37,6 @@ export default async function UserMenu() {
           <button className="small">Sign out</button>
         </form>
       </div>
-    </details>
+    </MenuDetails>
   );
 }

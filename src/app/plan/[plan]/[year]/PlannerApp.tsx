@@ -89,6 +89,12 @@ export default function PlannerApp({ plan, year, signedIn, canSignIn, profileCam
           <h1 style={{ marginTop: 6 }}>{data?.program.title ?? plan}</h1>
           <div className="row small-text muted">
             <span>Catalog {year}–{String(year + 1).slice(2)}</span>
+            {data?.program.college && (
+              <a href={`https://degrees.asu.edu/checksheet/${year}/${data.program.college}/${plan}/null`} target="_blank" rel="noreferrer">
+                ASU checksheet ↗
+              </a>
+            )}
+            <a href={`https://catalog.asu.edu/`} target="_blank" rel="noreferrer">ASU catalog ↗</a>
             {data && <span className={`pill ${data.program.source === "verified" ? "verified" : "beta"}`}>{data.program.source === "verified" ? "Verified against DARS" : "Beta"}</span>}
             <label className="row" style={{ gap: 4 }}>
               <span>Campus</span>
