@@ -1,6 +1,7 @@
 // Top-right corner: the student's avatar with a small menu when signed in, "Sign in" otherwise.
 // Hidden when no sign-in provider is configured.
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 import { auth, providerIds, signIn, signOut } from "@/auth";
 import Avatar from "./Avatar";
 
@@ -10,6 +11,7 @@ export default async function UserMenu() {
   try {
     user = (await auth())?.user ?? null;
   } catch (e) {
+    unstable_rethrow(e); // Next's own "this page is dynamic" signal, not an error
     console.error("auth()", e);
   }
   if (!user)

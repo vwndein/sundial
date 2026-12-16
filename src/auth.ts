@@ -2,6 +2,7 @@
 // Providers turn on when their keys are in .env (AUTH_GITHUB_ID, AUTH_GOOGLE_ID). With none, the app has no sign-in
 // and everything stays in the browser, as before.
 import NextAuth from "next-auth";
+import { unstable_rethrow } from "next/navigation";
 import type { Adapter } from "next-auth/adapters";
 import GitHub from "next-auth/providers/github";
 import Google from "next-auth/providers/google";
@@ -33,6 +34,7 @@ export async function currentUserId(): Promise<string | null> {
   try {
     return (await auth())?.user?.id ?? null;
   } catch (e) {
+    unstable_rethrow(e); // Next's own "this page is dynamic" signal, not an error
     console.error("auth()", e);
     return null;
   }

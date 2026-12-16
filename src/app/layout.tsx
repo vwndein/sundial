@@ -6,8 +6,7 @@ import "./globals.css";
 
 export const metadata = {
   title: "Sundial",
-  description:
-    "Plan which courses to take, term by term, until you graduate. Unofficial tool for ASU students.",
+  description: "Plan which courses to take, term by term, until you graduate. Unofficial tool for ASU students.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -19,22 +18,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Logo size={30} /> Sundial
           </Link>
           <div className="row" style={{ gap: 16 }}>
-            <span className="disclaimer">
-              Unofficial · not affiliated with ASU · confirm your plan with your
-              advisor
-            </span>
+            <span className="disclaimer">Unofficial · not affiliated with ASU · confirm your plan with your advisor</span>
             <UserMenu />
           </div>
         </header>
         {children}
         <footer className="site-footer small-text muted">
           <p>
-            Built from ASU’s public catalog, class schedules and degree
-            checksheets. Section times and seats stay in ASU’s Schedule Planner.
+            Built from ASU’s public catalog, class schedules and degree checksheets. Section times and seats stay in ASU’s
+            Schedule Planner.
           </p>
           <p>
-            © {new Date().getFullYear()} Van Den Pham · Questions?{" "}
-            <a href="mailto:vpham128@asu.edu">vpham128@asu.edu</a>
+            © {new Date().getFullYear()} Van Den Pham · Questions? <a href="mailto:vpham128@asu.edu">vpham128@asu.edu</a> ·{" "}
+            <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link>
           </p>
         </footer>
       </body>
