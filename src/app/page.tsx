@@ -8,6 +8,11 @@ import Logo from "./Logo";
 
 export const dynamic = "force-dynamic";
 
+// "joseph smith" → "Joseph": Google names come as the person typed them.
+const firstName = (name: string | null | undefined) => {
+  const w = (name ?? "").trim().split(/\s+/)[0] ?? "";
+  return w ? w.charAt(0).toUpperCase() + w.slice(1) : "";
+};
 const yearLabel = (y: number) => `${y}–${String(y + 1).slice(2)}`;
 
 export default async function Welcome() {
@@ -25,10 +30,13 @@ export default async function Welcome() {
       <section className="welcome-hero">
         <Logo size={64} />
         <span className="tag">For Arizona State University students · unofficial</span>
-        <h1>{user ? `Welcome back${user.name ? `, ${user.name.split(" ")[0]}` : ""}.` : "Welcome to Sundial."}</h1>
+        <h1>{user ? `Welcome back${firstName(user.name) ? `, ${firstName(user.name)}` : ""}.` : "Welcome to Sundial."}</h1>
         <p className="lead">
           Which courses, which term, until you graduate. Sundial lays out every term for you, then lets you try what-ifs:
           a heavier term, a summer, a retake.
+        </p>
+        <p className="muted small-text coming-soon">
+          Bachelor’s majors for now. Minors, certificates and graduate degrees (master’s, PhD) are coming soon.
         </p>
       </section>
 
